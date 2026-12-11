@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" fill="none" role="img" aria-label="AirportPro 半动漫吉祥物小云猫机器人 Milo 在云端节点控制台观察航线图">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="620" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7F3FF"/>
+      <stop offset="55%" stop-color="#F2F9FF"/>
+      <stop offset="100%" stop-color="#ECFBF7"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="110" y1="70" x2="500" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF6FF"/>
+    </linearGradient>
+    <linearGradient id="catBody" x1="220" y1="160" x2="380" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEBFF"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="255" y1="215" x2="365" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3554"/>
+      <stop offset="100%" stop-color="#2D4F7C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4A90E2" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Rounded Sky Canvas -->
+  <rect width="620" height="460" rx="30" fill="url(#skyBg)"/>
+  <rect x="2" y="2" width="616" height="456" rx="28" stroke="#CFE3FA" stroke-width="2"/>
+
+  <!-- Soft Pastel Clouds -->
+  <g opacity="0.9">
+    <path d="M52 108C52 94 64 84 78 84C83 72 96 64 111 64C129 64 144 77 146 94C157 96 165 104 165 115C165 127 155 136 143 136H68C59 136 52 128 52 108Z" fill="#FFFFFF"/>
+    <path d="M466 86C466 76 475 68 486 68C491 58 501 52 513 52C528 52 540 62 542 76C551 78 558 85 558 94C558 104 550 112 539 112H480C472 112 466 105 466 86Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Sparkle Stars & Paw Marks -->
+  <path d="M98 186L102 196L112 200L102 204L98 214L94 204L84 200L94 196L98 186Z" fill="#F6C84C"/>
+  <path d="M522 162L525 170L533 173L525 176L522 184L519 176L511 173L519 170L522 162Z" fill="#FF8A65"/>
+  <circle cx="546" cy="236" r="5" fill="#7CE0D3"/>
+  <circle cx="76" cy="284" r="6" fill="#B8B2FF" opacity="0.75"/>
+
+  <!-- Floating Holographic Route Map Panel -->
+  <g filter="url(#softShadow)">
+    <rect x="86" y="54" width="448" height="196" rx="22" fill="url(#screenGlow)" stroke="#BFD9F6" stroke-width="2"/>
+    <rect x="104" y="70" width="412" height="28" rx="10" fill="#EAF4FF"/>
+    <circle cx="122" cy="84" r="5" fill="#FF8A65"/>
+    <circle cx="138" cy="84" r="5" fill="#F6C84C"/>
+    <circle cx="154" cy="84" r="5" fill="#38B2AC"/>
+    <text x="174" y="88" fill="#3A587D" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">MILO ROUTE RADAR · IPLC / IEPL / BGP</text>
+
+    <!-- Cute Curved Node Routes -->
+    <path d="M148 184 Q230 120 318 164" stroke="#4A90E2" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M318 164 Q395 116 468 142" stroke="#FF8A65" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M318 164 Q390 202 456 206" stroke="#38B2AC" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="6 5"/>
+
+    <!-- Nodes -->
+    <circle cx="148" cy="184" r="8" fill="#4A90E2" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="148" y="210" text-anchor="middle" fill="#2B4C74" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">本地入口</text>
+
+    <circle cx="318" cy="164" r="10" fill="#FF8A65" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="278" y="116" width="80" height="24" rx="12" fill="#FFF1EB" stroke="#FFBE9F"/>
+    <text x="318" y="132" text-anchor="middle" fill="#D4572D" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="700">HKG 专线</text>
+
+    <circle cx="468" cy="142" r="8" fill="#8075E8" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="468" y="124" text-anchor="middle" fill="#4B42A8" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="700">NRT / LAX</text>
+
+    <circle cx="456" cy="206" r="7" fill="#38B2AC" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="456" y="228" text-anchor="middle" fill="#1F7A74" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="700">SIN 新加坡</text>
+  </g>
+
+  <!-- Fluffy Cloud Desk Platform -->
+  <path d="M96 392C96 362 122 342 152 346C166 320 198 308 232 318C258 300 356 300 384 318C416 308 450 322 464 348C496 344 524 366 524 394C524 418 504 434 476 434H142C116 434 96 416 96 392Z" fill="#FFFFFF" stroke="#D2E5FA" stroke-width="2.2"/>
+
+  <!-- Cute Semi-Anime Robot Cat Mascot: MILO -->
+  <g filter="url(#softShadow)">
+    <!-- Antenna -->
+    <line x1="310" y1="184" x2="310" y2="160" stroke="#4A90E2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="310" cy="154" r="8" fill="#FF8A65" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- Cat Ears -->
+    <path d="M244 210L234 168L276 190Z" fill="#4A90E2" stroke="#2B6CB0" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M248 202L242 178L266 191Z" fill="#FFD1DC"/>
+    <path d="M376 210L386 168L344 190Z" fill="#4A90E2" stroke="#2B6CB0" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M372 202L378 178L354 191Z" fill="#FFD1DC"/>
+
+    <!-- Head -->
+    <rect x="234" y="184" width="152" height="114" rx="48" fill="url(#catBody)" stroke="#4A90E2" stroke-width="3"/>
+
+    <!-- Visor Faceplate -->
+    <rect x="254" y="210" width="112" height="62" rx="26" fill="url(#visor)"/>
+
+    <!-- Happy Glowing Mint Eyes -->
+    <path d="M276 242C280 232 294 232 298 242" stroke="#6BF0E0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M322 242C326 232 340 232 344 242" stroke="#6BF0E0" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cute Blush -->
+    <ellipse cx="272" cy="254" rx="7" ry="4" fill="#FF9EB5" opacity="0.8"/>
+    <ellipse cx="348" cy="254" rx="7" ry="4" fill="#FF9EB5" opacity="0.8"/>
+    <!-- Tiny Cat Smile -->
+    <path d="M304 252Q310 258 316 252" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Rounded Torso -->
+    <rect x="256" y="294" width="108" height="72" rx="32" fill="#FFFFFF" stroke="#4A90E2" stroke-width="3"/>
+    <!-- Chest Mint Core Badge -->
+    <rect x="288" y="314" width="44" height="26" rx="13" fill="#E6F8F5" stroke="#38B2AC" stroke-width="2"/>
+    <circle cx="310" cy="327" r="6" fill="#38B2AC"/>
+
+    <!-- Left Waving Paw -->
+    <path d="M256 322C232 316 218 298 224 282C230 268 248 274 254 292" fill="#FFFFFF" stroke="#4A90E2" stroke-width="3" stroke-linecap="round"/>
+    <!-- Right Paw on Mini Laptop -->
+    <ellipse cx="372" cy="336" rx="18" ry="12" fill="#FFFFFF" stroke="#4A90E2" stroke-width="3"/>
+
+    <!-- Cute Tail -->
+    <path d="M364 348C398 348 416 322 406 298" stroke="#4A90E2" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="406" cy="296" r="6" fill="#FF8A65"/>
+  </g>
+
+  <!-- Sticker Badges Floating Around -->
+  <g filter="url(#softShadow)">
+    <rect x="44" y="302" width="136" height="40" rx="20" fill="#FFFFFF" stroke="#B7E4DF" stroke-width="2"/>
+    <text x="112" y="327" text-anchor="middle" fill="#1F7A74" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="800">看懂机场选对线</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="442" y="286" width="134" height="40" rx="20" fill="#FFF1EB" stroke="#FFBE9F" stroke-width="2"/>
+    <text x="509" y="311" text-anchor="middle" fill="#D4572D" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="800">12家实录档案</text>
+  </g>
+
+  <!-- Paper Plane -->
+  <path d="M518 68L556 54L536 86L530 74L518 68Z" fill="#4A90E2"/>
+</svg>

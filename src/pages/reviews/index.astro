@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE, STATUS_META, type EvidenceStatus } from '../../data/site';
+
+const title = '机场测评中心：五维统一评测体系与12家品牌独立评测档案｜AirportPro 机场Pro';
+const description =
+  'AirportPro 机场测评中心公开线路、套餐、客户端、实测证据与风险售后五大评测维度，以及六级资料状态标签规范，收录12家机场独立评测档案。';
+
+const dimensions = [
+  { num: '01', name: '线路架构维度', items: 'IPLC / IEPL / BGP / 中转 / 直连标注、资料来源区分、核心节点地区覆盖。' },
+  { num: '02', name: '套餐计费维度', items: '首次实付金额、月付/年付实际支出、每月流量、一次性总流量、流量倍率、有效期与设备限制。' },
+  { num: '03', name: '客户端兼容维度', items: 'Clash / Mihomo / Shadowrocket / v2rayN / sing-box 通用订阅兼容，明确区分专用 App。' },
+  { num: '04', name: '实际使用证据维度', items: '仅展示具备真实记录的延迟、晚高峰速度、丢包、流媒体与 AI 访问证据，绝不伪造实测。' },
+  { num: '05', name: '风险与售后维度', items: '官网可访问性、公告活跃度、工单响应、退款条款、订阅有效性与历史服务异常记录。' },
+];
+
+const statusKeys: EvidenceStatus[] = ['verified', 'tested', 'pending_evidence', 'risk_watch', 'historical', 'paused'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场测评中心', item: `${SITE.url}/reviews/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/reviews/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场测评中心' }]} />
+      <span class="section-kicker">UNIFIED REVIEW METHODOLOGY</span>
+      <h1>机场测评中心：统一五维评测标准与独立品牌档案</h1>
+      <p class="section-sub">
+        拒绝空洞的“五星推荐”与伪造测速截图。AirportPro 每篇独立品牌评测均按统一五维框架核查，并如实标注快照日期、核验来源与待补实测项。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>AirportPro 五维统一评测标准</h2>
+      <div class="grid grid-3">
+        {dimensions.map((d) => (
+          <article class="card">
+            <span class="mono" style="color:var(--ap-accent);font-weight:800;">DIMENSION {d.num}</span>
+            <h3 style="margin-top:0.35rem;">{d.name}</h3>
+            <p style="margin:0;font-size:0.9rem;">{d.items}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>六级资料状态标签规范</h2>
+      <p class="section-sub" style="margin-bottom:1.25rem;">
+        状态必须有真实证据支持：不把资料缺失直接标记为风险，也不把官网可以打开等同于节点服务正常。
+      </p>
+      <div class="grid grid-3">
+        {statusKeys.map((k) => (
+          <div class="card">
+            <StatusBadge status={k} showTitle={false} />
+            <p style="margin-top:0.65rem;margin-bottom:0;font-size:0.88rem;">{STATUS_META[k].shortDesc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>全部 12 家独立品牌评测索引</h2>
+      <div class="grid grid-4">
+        {BRANDS.map((b) => (
+          <a href={`/brands/${b.id}/`} class="card card-hover">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <span class="mono" style="font-size:0.78rem;color:var(--ap-accent);">#{String(b.order).padStart(2, '0')}</span>
+              <StatusBadge status={b.evidenceStatus} />
+            </div>
+            <h3 style="margin-bottom:0.35rem;">{b.name}</h3>
+            <p class="mono" style="font-size:0.77rem;color:var(--ap-muted);margin:0;">
+              快照 {b.snapshotDate} · {b.planCount} 款套餐
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

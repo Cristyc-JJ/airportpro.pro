@@ -1,0 +1,304 @@
+---
+import { PRIMARY_NAV, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="ap-header">
+  <div class="container ap-header-inner">
+    <a href="/" class="ap-brand" aria-label={SITE.brandFull}>
+      <img src={SITE.logoLight} alt="AirportPro 机场Pro" width="196" height="42" />
+    </a>
+
+    <nav class="ap-nav-desktop" aria-label="主导航">
+      <ul class="ap-nav-list">
+        {PRIMARY_NAV.map((group) => {
+          const isActive =
+            group.href === '/'
+              ? currentPath === '/'
+              : currentPath === group.href ||
+                (group.children?.some((c) => currentPath.startsWith(c.href)) ?? false);
+
+          return (
+            <li class:list={['ap-nav-item', { 'has-sub': !!group.children }]}>
+              <a href={group.href} class:list={['ap-nav-link', { 'is-active': isActive }]}>
+                {group.label}
+                {group.children && <span class="ap-caret" aria-hidden="true">▾</span>}
+              </a>
+              {group.children && (
+                <div class="ap-dropdown">
+                  {group.children.map((sub) => (
+                    <a href={sub.href} class="ap-drop-link">
+                      <span class="ap-drop-title">{sub.label}</span>
+                      {sub.desc && <span class="ap-drop-desc">{sub.desc}</span>}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="ap-header-actions">
+      <button type="button" class="ap-pill-btn" id="ap-header-motion-btn" title="切换全站动效">
+        动效:开
+      </button>
+      <a href="/search/" class="ap-pill-btn" aria-label="站内搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20L16.5 16.5" stroke-linecap="round" />
+        </svg>
+        <span>搜索</span>
+      </a>
+      <button
+        type="button"
+        class="ap-mobile-toggle"
+        id="ap-mobile-toggle"
+        aria-expanded="false"
+        aria-controls="ap-mobile-drawer"
+        aria-label="打开导航菜单"
+      >
+        菜单
+      </button>
+    </div>
+  </div>
+
+  <div id="ap-mobile-drawer" class="ap-mobile-drawer" hidden>
+    <div class="container ap-mobile-inner">
+      {PRIMARY_NAV.map((group) => (
+        <div class="ap-mob-group">
+          <a href={group.href} class="ap-mob-parent">{group.label}</a>
+          {group.children && (
+            <div class="ap-mob-children">
+              {group.children.map((sub) => (
+                <a href={sub.href} class="ap-mob-child">{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('ap-mobile-toggle');
+  const drawer = document.getElementById('ap-mobile-drawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
+  }
+</script>
+
+<style>
+  .ap-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(248, 251, 255, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--ap-border);
+  }
+
+  .ap-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    min-height: 68px;
+  }
+
+  .ap-brand img {
+    height: 39px;
+    width: auto;
+  }
+
+  .ap-nav-desktop {
+    display: none;
+  }
+
+  @media (min-width: 1080px) {
+    .ap-nav-desktop {
+      display: block;
+    }
+  }
+
+  .ap-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ap-nav-item {
+    position: relative;
+  }
+
+  .ap-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.45rem 0.78rem;
+    font-size: 0.89rem;
+    font-weight: 700;
+    color: var(--ap-ink-2);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .ap-nav-link:hover,
+  .ap-nav-link.is-active {
+    color: var(--ap-sky-deep);
+    background: var(--ap-sky-soft);
+  }
+
+  .ap-caret {
+    font-size: 0.72rem;
+    opacity: 0.65;
+  }
+
+  .ap-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 256px;
+    background: var(--ap-surface);
+    border: 1.5px solid var(--ap-border);
+    border-radius: 18px;
+    padding: 0.5rem;
+    box-shadow: var(--ap-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all 0.18s ease;
+    z-index: 80;
+  }
+
+  .ap-nav-item:hover .ap-dropdown,
+  .ap-nav-item:focus-within .ap-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ap-drop-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.58rem 0.8rem;
+    border-radius: 12px;
+  }
+
+  .ap-drop-link:hover {
+    background: var(--ap-sky-soft);
+  }
+
+  .ap-drop-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ap-ink);
+  }
+
+  .ap-drop-desc {
+    font-size: 0.76rem;
+    color: var(--ap-muted);
+    margin-top: 0.12rem;
+  }
+
+  .ap-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ap-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.78rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ap-ink-2);
+    background: #ffffff;
+    border: 1.5px solid var(--ap-border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ap-pill-btn:hover {
+    border-color: var(--ap-sky);
+    color: var(--ap-sky-deep);
+    background: var(--ap-sky-soft);
+  }
+
+  #ap-header-motion-btn {
+    display: none;
+  }
+
+  @media (min-width: 520px) {
+    #ap-header-motion-btn {
+      display: inline-flex;
+    }
+  }
+
+  .ap-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4a90e2 0%, #3276c8 100%);
+    color: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 1080px) {
+    .ap-mobile-toggle {
+      display: none;
+    }
+  }
+
+  .ap-mobile-drawer {
+    background: #ffffff;
+    border-top: 1px solid var(--ap-border);
+    border-bottom: 1.5px solid var(--ap-border);
+    padding-block: 1rem 1.25rem;
+  }
+
+  .ap-mobile-inner {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .ap-mob-parent {
+    display: block;
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--ap-ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .ap-mob-children {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .ap-mob-child {
+    padding: 0.3rem 0.72rem;
+    font-size: 0.82rem;
+    background: var(--ap-sky-soft);
+    border-radius: 999px;
+    color: var(--ap-sky-deep);
+    font-weight: 600;
+  }
+</style>

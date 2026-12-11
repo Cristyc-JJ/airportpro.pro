@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const title = '2026–2027梯子推荐：机场、VPN与客户端选购决策全指南｜AirportPro 机场Pro';
+const description =
+  '2026–2027梯子推荐独立专题，帮新手厘清梯子、机场与VPN的概念关系，按预算、流量、设备平台与稳定需求构建低风险选购路径。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '梯子推荐', item: `${SITE.url}/tizi-recommend/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/tizi-recommend/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '梯子推荐' }]} />
+      <span class="section-kicker">TIZI BUYING FRAMEWORK · 2026–2027</span>
+      <h1>2026–2027 梯子推荐：如何从零搭建稳定、低风险的跨境网络方案</h1>
+      <p class="section-sub">
+        “梯子”涵盖代理机场、商业 VPN 与自建节点三类形态。对于绝大多数日常用户而言，「支持通用订阅的可靠机场 + 开源客户端（Clash Verge Rev / Shadowrocket）」兼具效率、分流与可控成本。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>四步选对适合自己的 2027 梯子方案</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>第一步：估算真实月流量</h3>
+          <p>轻度文档与 AI 对话 30–60GB/月；日常刷视频与办公 100–200GB/月；高频 4K 影音与多设备共享 300GB+/月。避免为用不完的超大流量买单。</p>
+        </article>
+        <article class="card">
+          <h3>第二步：选定客户端与通用订阅</h3>
+          <p>桌面端首选 Clash Verge Rev 或 v2rayN；iOS 首选 Shadowrocket；Android 首选 FlClash 或 v2rayNG。优先选择支持标准通用订阅的服务商。</p>
+        </article>
+        <article class="card">
+          <h3>第三步：首单月付验证晚高峰</h3>
+          <p>任何榜单与测速图都不能替代你在本地宽带晚高峰（20:00–23:30）的真实体验。首单坚持短周期，确认稳健后再升级季付或年付。</p>
+        </article>
+        <article class="card">
+          <h3>第四步：配置备用不限时流量包</h3>
+          <p>准备一份不同上游的一次性不限时流量包作为“备胎”，遇到主力节点临时维护时 10 秒无缝切换。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/articles/2027-tizi-recommend-airport-and-vpn-guide/" class="btn btn-primary">阅读长文：2027 梯子选购完整指南 →</a>
+        <a href="/airport-ranking-2026-2027/" class="btn btn-navy">浏览 12 家机场排行榜</a>
+        <a href="/clients/" class="btn btn-outline">查看全平台客户端教程</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

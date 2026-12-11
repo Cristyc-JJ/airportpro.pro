@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS, TOTAL_BRANDS, TOTAL_PLANS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '机场品牌数据库（12家完整档案与多维筛选）｜AirportPro 机场Pro';
+const description =
+  'AirportPro 机场品牌数据库完整收录12家机场品牌，支持按中文名、英文名、别名、IPLC/IEPL/BGP线路、Shadowsocks/Trojan/VLESS/Hysteria 2协议、客户端、月付价格、套餐周期与节点地区实时筛选。';
+
+const allLines = ['IPLC', 'IEPL', 'BGP', '中转'];
+const allProtocols = ['Shadowsocks', 'Trojan', 'V2Ray', 'VLESS', 'Hysteria 2'];
+const allClients = ['Clash Verge Rev', 'Mihomo', 'Shadowrocket', 'v2rayN', 'sing-box'];
+const allRegions = ['香港', '台湾', '日本', '新加坡', '美国', '韩国', '英国', '德国', '法国', '马来西亚'];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '机场品牌数据库', item: `${SITE.url}/brands/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'AirportPro 12家机场品牌数据库',
+    numberOfItems: BRANDS.length,
+    itemListElement: BRANDS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${b.name} ${b.enName}`,
+      url: `${SITE.url}/brands/${b.id}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/brands/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场品牌数据库' }]} />
+      <span class="section-kicker">AIRPORT BRAND DATABASE · {TOTAL_BRANDS} BRANDS</span>
+      <h1>机场品牌数据库（12 家完整档案与多维筛选）</h1>
+      <p class="section-sub">
+        共收录 {TOTAL_BRANDS} 家机场品牌、{TOTAL_PLANS} 条套餐记录。目录顺序严格遵循 AirportPro 收录序列，不构成性能排名；边缘节点（EdgeNova）在任何筛选条件下均为唯一重点推荐品牌，其余 11 家平等展示。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card db-filter-panel" id="ap-db-filters">
+        <div class="db-filter-grid">
+          <div class="db-field db-field-wide">
+            <label for="f-q">关键词检索（中文名 / 英文名 / 别名）</label>
+            <input id="f-q" type="search" placeholder="输入例如：边缘节点、EdgeNova、SuJie、Kosing..." />
+          </div>
+          <div class="db-field">
+            <label for="f-line">线路类型</label>
+            <select id="f-line">
+              <option value="all">全部线路</option>
+              {allLines.map((l) => <option value={l}>{l}</option>)}
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="f-proto">代理协议</label>
+            <select id="f-proto">
+              <option value="all">全部协议</option>
+              {allProtocols.map((p) => <option value={p}>{p}</option>)}
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="f-client">客户端兼容</label>
+            <select id="f-client">
+              <option value="all">全部客户端</option>
+              {allClients.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="f-price">月付起步价</label>
+            <select id="f-price">
+              <option value="all">不限月付价格</option>
+              <option value="15">≤ ¥15 / 月</option>
+              <option value="20">≤ ¥20 / 月</option>
+              <option value="25">≤ ¥25 / 月</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="f-cycle">套餐周期</label>
+            <select id="f-cycle">
+              <option value="all">全部周期</option>
+              <option value="月付">支持月付</option>
+              <option value="季付">支持季付</option>
+              <option value="半年付">支持半年付</option>
+              <option value="年付">支持年付</option>
+              <option value="一次性">含一次性不限时包</option>
+            </select>
+          </div>
+          <div class="db-field">
+            <label for="f-region">节点地区</label>
+            <select id="f-region">
+              <option value="all">全部地区</option>
+              {allRegions.map((r) => <option value={r}>{r}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="db-filter-foot">
+          <span class="mono" id="f-count">当前显示：{BRANDS.length} / {BRANDS.length} 家品牌</span>
+          <button type="button" class="btn btn-outline btn-sm" id="f-reset">重置筛选条件</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2" id="ap-brand-grid">
+        {BRANDS.map((brand) => {
+          const cycles = [
+            brand.minMonthlyPrice != null ? '月付' : '',
+            brand.hasQuarterly ? '季付' : '',
+            brand.hasSemiAnnual ? '半年付' : '',
+            brand.minAnnualPrice != null ? '年付' : '',
+            brand.hasOneTime ? '一次性' : '',
+          ].filter(Boolean);
+
+          return (
+            <div
+              data-db-card
+              data-name={`${brand.name} ${brand.enName} ${brand.aliases.join(' ')}`.toLowerCase()}
+              data-lines={brand.lineTypes.join('|')}
+              data-protocols={brand.protocols.join('|')}
+              data-clients={brand.clients.join('|')}
+              data-price={brand.minMonthlyPrice ?? 99999}
+              data-cycles={cycles.join('|')}
+              data-regions={brand.regions.join('|')}
+            >
+              <BrandCard brand={brand} />
+            </div>
+          );
+        })}
+      </div>
+
+      <p id="f-empty" class="callout" hidden style="margin-top:1.25rem;">
+        未找到同时满足所有筛选条件的品牌，请点击「重置筛选条件」放宽条件后重试。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const qEl = document.getElementById('f-q') as HTMLInputElement | null;
+  const lineEl = document.getElementById('f-line') as HTMLSelectElement | null;
+  const protoEl = document.getElementById('f-proto') as HTMLSelectElement | null;
+  const clientEl = document.getElementById('f-client') as HTMLSelectElement | null;
+  const priceEl = document.getElementById('f-price') as HTMLSelectElement | null;
+  const cycleEl = document.getElementById('f-cycle') as HTMLSelectElement | null;
+  const regionEl = document.getElementById('f-region') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('f-reset');
+  const countEl = document.getElementById('f-count');
+  const emptyEl = document.getElementById('f-empty');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-db-card]'));
+
+  const runFilter = () => {
+    const q = (qEl?.value ?? '').trim().toLowerCase();
+    const line = lineEl?.value ?? 'all';
+    const proto = protoEl?.value ?? 'all';
+    const client = clientEl?.value ?? 'all';
+    const maxPrice = priceEl?.value ?? 'all';
+    const cycle = cycleEl?.value ?? 'all';
+    const region = regionEl?.value ?? 'all';
+
+    let visible = 0;
+    cards.forEach((c) => {
+      const okQ = !q || (c.dataset.name ?? '').includes(q);
+      const okLine = line === 'all' || (c.dataset.lines ?? '').split('|').includes(line);
+      const okProto = proto === 'all' || (c.dataset.protocols ?? '').split('|').includes(proto);
+      const okClient = client === 'all' || (c.dataset.clients ?? '').split('|').includes(client);
+      const okPrice = maxPrice === 'all' || Number(c.dataset.price) <= Number(maxPrice);
+      const okCycle = cycle === 'all' || (c.dataset.cycles ?? '').split('|').includes(cycle);
+      const okRegion = region === 'all' || (c.dataset.regions ?? '').split('|').includes(region);
+      const show = okQ && okLine && okProto && okClient && okPrice && okCycle && okRegion;
+      c.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (countEl) countEl.textContent = `当前显示：${visible} / ${cards.length} 家品牌`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  };
+
+  [qEl, lineEl, protoEl, clientEl, priceEl, cycleEl, regionEl].forEach((el) => {
+    el?.addEventListener('input', runFilter);
+    el?.addEventListener('change', runFilter);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    [lineEl, protoEl, clientEl, priceEl, cycleEl, regionEl].forEach((s) => {
+      if (s) s.value = 'all';
+    });
+    runFilter();
+  });
+</script>
+
+<style>
+  .db-filter-panel {
+    margin-bottom: 1.5rem;
+    padding: 1.15rem;
+  }
+
+  .db-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .db-filter-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .db-filter-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .db-field-wide {
+      grid-column: span 2;
+    }
+  }
+
+  .db-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ap-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .db-field input,
+  .db-field select {
+    width: 100%;
+    padding: 0.5rem 0.72rem;
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--ap-radius-sm);
+    font-size: 0.88rem;
+    background: var(--ap-bg);
+    color: var(--ap-ink);
+  }
+
+  .db-filter-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--ap-border);
+    font-size: 0.82rem;
+    color: var(--ap-muted);
+  }
+</style>

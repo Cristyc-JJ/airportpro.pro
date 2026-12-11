@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PricingCenterWidget from '../../components/PricingCenterWidget.astro';
+import { ONETIME_BRAND_COUNT, TOTAL_BRANDS, TOTAL_PLANS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '机场套餐价格中心：月付、年付、季付与一次性不限时流量包比较｜AirportPro 机场Pro';
+const description =
+  '横向对比12家机场品牌完整套餐记录，严格区分首次实际支付金额与折算月均价，按月付、年付、季付与一次性不限时流量包分类呈现，跨源价差透明标注。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场套餐价格中心', item: `${SITE.url}/airport-pricing/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/airport-pricing/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场套餐价格中心' }]} />
+      <span class="section-kicker">PLAN &amp; PRICING DATABASE · {TOTAL_PLANS} PLANS</span>
+      <h1>机场套餐价格中心：月付、年付、季付与不限时流量包</h1>
+      <p class="section-sub">
+        覆盖 {TOTAL_BRANDS} 家品牌共 {TOTAL_PLANS} 条套餐计费记录（其中 {ONETIME_BRAND_COUNT} 家含一次性不限时流量包）。所有记录均分开展示「实际支付金额」与「折算月均价」，杜绝用年付均价伪装月付起步价。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="onetime">
+    <div class="container">
+      <h2>按计费周期切换全量对比（12 家代表套餐）</h2>
+      <PricingCenterWidget limit={12} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>套餐选购核心计算口径</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>1. 实际支付 vs 折算月均</h3>
+          <p>例如年付 ¥109 含每月 70GB，首次实际支出为 ¥109，折算月均约 ¥9.08/月；两者概念不同，新用户首单建议先看月付实付门槛。</p>
+          <a href="/articles/airport-monthly-vs-annual-plan-guide/">阅读月付 vs 年付指南 →</a>
+        </article>
+        <article class="card">
+          <h3>2. 每月重置 vs 一次性总流量</h3>
+          <p>周期套餐流量每月重置清零，适合稳定高频用量；一次性不限时包买断总流量，适合低频用户或作为主力机场之外的第二备用。</p>
+          <a href="/articles/airport-no-expiry-traffic-pack-guide/">阅读不限时流量包指南 →</a>
+        </article>
+        <article class="card">
+          <h3>3. 节点倍率对有效流量的影响</h3>
+          <p>实际扣费 = 真实用量 × 节点倍率。100GB 套餐在 2× 节点下等效 50GB；比较单位 GB 成本时务必把常用节点倍率纳入核算。</p>
+          <a href="/articles/airport-multiplier-and-traffic-calculation/">阅读倍率与流量计算 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { FAQ_CATEGORIES, FAQ_ITEMS } from '../../data/faq';
+import { SITE } from '../../data/site';
+
+const title = `机场常见问题 FAQ 知识中心（${FAQ_ITEMS.length} 问全解）｜AirportPro 机场Pro`;
+const description =
+  'AirportPro FAQ知识中心收录43个独立机场选购与技术问题，覆盖基础知识、套餐价格、流量倍率、IPLC/IEPL线路、VPN区别、Clash/iOS/Android/Windows客户端与风险排查。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'FAQ 知识中心', item: `${SITE.url}/faq/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/faq/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'FAQ 知识中心' }]} />
+      <span class="section-kicker">FAQ KNOWLEDGE CENTER · {FAQ_ITEMS.length} QUESTIONS</span>
+      <h1>机场选购与使用 FAQ 知识中心（{FAQ_ITEMS.length} 个独立问答）</h1>
+      <p class="section-sub">
+        按 12 大专题分组整理，每个问题均给出具体、可落地的判断逻辑或排障步骤，不含空泛套话。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="按分类筛选 FAQ">
+        <button type="button" class="chip is-active" data-faq-cat="all" aria-pressed="true">全部（{FAQ_ITEMS.length}）</button>
+        {FAQ_CATEGORIES.map((cat) => (
+          <button type="button" class="chip" data-faq-cat={cat} aria-pressed="false">{cat}</button>
+        ))}
+      </div>
+
+      {FAQ_CATEGORIES.map((cat) => {
+        const items = FAQ_ITEMS.filter((f) => f.category === cat);
+        return (
+          <div class="faq-group" data-faq-group={cat}>
+            <h2>{cat}（{items.length}）</h2>
+            <div class="faq-group-list">
+              {items.map((item) => (
+                <details class="faq-item" id={item.id}>
+                  <summary>{item.question}</summary>
+                  <div class="faq-body">
+                    <p style="margin-bottom:0.45rem;">{item.answer}</p>
+                    {item.relatedHref && (
+                      <a href={item.relatedHref} style="font-size:0.85rem;font-weight:700;color:var(--ap-accent);">
+                        查看相关专题 / 教程 →
+                      </a>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-faq-cat]');
+  const groups = document.querySelectorAll<HTMLElement>('[data-faq-group]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.faqCat ?? 'all';
+      btns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      groups.forEach((g) => {
+        g.hidden = cat !== 'all' && g.dataset.faqGroup !== cat;
+      });
+    });
+  });
+</script>
+
+<style>
+  .faq-group {
+    margin-bottom: 2.25rem;
+  }
+  .faq-group h2 {
+    font-size: 1.25rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--ap-border);
+    margin-bottom: 0.9rem;
+  }
+  .faq-group-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+</style>

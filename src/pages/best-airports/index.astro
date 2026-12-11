@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const brands = BRANDS.slice(0, 14);
+const title = '好用机场推荐（2026–2027）：日常主力、办公、AI工具与多设备选购指南｜AirportPro';
+const description =
+  '2026–2027好用机场推荐专题，从日常网页浏览、AI工具、流媒体解锁、通用订阅易用性与多设备支持五大场景出发，整理精选品牌档案。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '好用机场推荐', item: `${SITE.url}/best-airports/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/best-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '好用机场推荐' }]} />
+      <span class="section-kicker">DAILY DRIVER · ALL-ROUNDER PICKS</span>
+      <h1>好用机场推荐：面向日常主力与多端协同的选购指南</h1>
+      <p class="section-sub">
+        “好用”意味着节点命名清晰、通用订阅一键导入、覆盖港台日新美主流地区、套餐选择灵活且具备合理的设备数政策。以下按编辑展示序呈现重点参考档案。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {brands.map((b) => <BrandCard brand={b} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

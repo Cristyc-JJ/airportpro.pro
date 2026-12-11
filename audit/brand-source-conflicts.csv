@@ -1,0 +1,11 @@
+﻿品牌序,品牌名,Slug,冲突字段,来源A,来源A数值,来源B,来源B数值,处理规则,状态
+01,"边缘节点",edgenova,"年付价格（限时年付）","用户正式档案 / jichangssr.vip","¥98/年（45GB/月）","fanqiangjichang.cc","¥89/年（流量以官网为准）","保留正式档案 ¥98/年 为基准并显著标注冲突，引导以官网实时页为准",CONFLICT
+01,"边缘节点",edgenova,"一次性不限时套餐","用户正式档案 / jichangssr.vip","¥100/100GB（正式档案另含 ¥399/450GB）","fanqiangjichang.cc","¥168/200GB","双口径留档，标记 CONFLICT，不擅自合并或取低价",CONFLICT
+02,"极连云",jilianyun,"常规年付档位价格","用户正式档案 2026-11-28","¥183.6 / ¥367 / ¥732 / ¥1468.8","fanqiangjichang.cc / jichangssr.vip","¥172.8 / ¥307.2 / ¥585.6 / ¥1171.2","保留正式档案口径并标注 CONFLICT，下单以官网结算页为准",CONFLICT
+03,"光年梯",lightyear,"常规年付档位价格","用户正式档案 2026-11-28","¥160 / ¥320 / ¥667 / ¥1248","fanqiangjichang.cc / jichangssr.vip","¥172.8 / ¥326.4 / ¥652.8 / ¥1248","保留正式档案口径并标记 CONFLICT，以官网结算为准",CONFLICT
+03,"光年梯",lightyear,"协议列表","用户正式档案 2026-11-28","VLESS","fanqiangjichang.cc / jichangssr.vip","VLESS / Trojan / Hysteria 2","列出参考站补充协议并标注需以订阅实际下发为准",CONFLICT
+04,"速界",speedworld,"各档月流量配额","用户正式档案 2026-11-28","130GB / 260GB / 550GB / 1000GB","fanqiangjichang.cc / jichangssr.vip","150GB / 300GB / 600GB / 1200GB","保留正式档案较低配额作为保守口径，标记 CONFLICT",CONFLICT
+04,"速界",speedworld,"协议支持","用户正式档案 2026-11-28","VLESS","fanqiangjichang.cc / jichangssr.vip","V2Ray / Trojan","完整列出两方记录并标注以面板下发为准",CONFLICT
+05,"快狸",kuaili,"线路类型","用户正式档案 2026-11-28","IEPL","fanqiangjichang.cc / jichangssr.vip","BGP 三网优化中转 + 专线备份","保留双口径并标记 CONFLICT，待官网确认",CONFLICT
+08,"大佬云",dalaoyun,"月付起步价格","用户正式档案 2026-11-28","¥19.99/月（100GB 财云·福利版）","fanqiangjichang.cc / jichangssr.vip","原价 ¥23/月（参考折后 ¥16.10/月起）","以正式档案为基准，同时保留参考站口径并标为 CONFLICT",CONFLICT
+08,"大佬云",dalaoyun,"协议支持","用户正式档案 2026-11-28","VLESS","fanqiangjichang.cc / jichangssr.vip","Shadowsocks / Trojan","并列展示两方记录，标注以面板下发为准",CONFLICT

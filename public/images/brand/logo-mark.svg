@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AirportPro 机场Pro 徽标">
+  <rect width="64" height="64" rx="14" fill="#0F3D66"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#2D6291" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="32" r="19" stroke="#FBF9F5" stroke-opacity="0.22" stroke-width="1.4"/>
+  <path d="M15 41C21 28 33 20 49 18" stroke="#E8591C" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M18 46L32 16L46 46" stroke="#FBF9F5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.5 36.5H40.5" stroke="#FBF9F5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="49" cy="18" r="4.2" fill="#E8591C" stroke="#FBF9F5" stroke-width="1.8"/>
+  <circle cx="15" cy="41" r="2.8" fill="#FBF9F5"/>
+</svg>

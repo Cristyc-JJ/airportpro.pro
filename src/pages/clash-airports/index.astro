@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = 'Clash机场推荐（2026–2027）：Mihomo、Clash Verge Rev通用订阅兼容清单｜AirportPro';
+const description =
+  '整理支持Clash/Mihomo通用订阅的12家机场品牌档案，详解Clash Verge Rev、FlClash与旧版Clash内核的协议兼容差异及导入避坑。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Clash机场推荐', item: `${SITE.url}/clash-airports/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/clash-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'Clash机场推荐' }]} />
+      <span class="section-kicker">CLASH / MIHOMO COMPATIBILITY</span>
+      <h1>Clash 机场推荐：通用订阅兼容性与 Mihomo 内核指南</h1>
+      <p class="section-sub">
+        2026–2027 年选择 Clash 机场的核心前提是「提供标准通用订阅 + 使用现代 Mihomo（Clash.Meta）内核客户端」，以完整兼容 VLESS、Hysteria2、AnyTLS 等现代协议。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout" style="margin-bottom:1.5rem;">
+        <strong>内核升级提示：</strong>旧版 Clash for Windows 已停更且不支持 Hysteria2 / VLESS Reality，导入现代机场订阅极易报错。建议统一使用 <a href="/articles/clash-verge-rev-subscription-tutorial/">Clash Verge Rev</a>（桌面）或 <a href="/articles/mihomo-airport-subscription-guide/">Mihomo 生态客户端</a>。
+      </div>
+      <RankingTable brands={BRANDS} tableId="clash-table" />
+    </div>
+  </section>
+</BaseLayout>

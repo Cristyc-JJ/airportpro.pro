@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="隐私政策｜AirportPro 机场Pro" description="AirportPro 机场Pro 网站隐私保护与零追踪说明。" canonicalPath="/privacy/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '隐私政策' }]} />
+      <h1>隐私政策</h1>
+      <p class="section-sub">更新日期：{SITE.updatedAt}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:820px;">
+      <h2>1. 静态架构与最小数据原则</h2>
+      <p>AirportPro 采用纯静态网站架构，浏览本站页面无需注册账号，本站不主动收集您的姓名、手机号、支付凭证或代理订阅链接。</p>
+      <h2>2. 站内搜索与本地脚本</h2>
+      <p>本站内置的筛选排序与 Pagefind 全文搜索均在您的浏览器本地执行，不会将搜索词上传至第三方画像服务。</p>
+      <h2>3. 外部链接说明</h2>
+      <p>当您点击前往各机场品牌官方页面或 GitHub 开源客户端仓库时，相关页面的隐私条款由对应第三方独立负责，请您在注册或下单前自行查阅其隐私政策。</p>
+    </div>
+  </section>
+</BaseLayout>

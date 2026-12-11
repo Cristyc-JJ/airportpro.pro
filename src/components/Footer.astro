@@ -1,0 +1,194 @@
+---
+import { FOOTER_COLUMNS, SITE } from '../data/site';
+---
+
+<footer class="ap-footer">
+  <div class="ap-footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 54" preserveAspectRatio="none" fill="none">
+      <path d="M0 32C240 60 480 4 720 26C960 48 1200 10 1440 28V54H0V32Z" fill="#EDF5FF" />
+    </svg>
+  </div>
+
+  <div class="ap-footer-body">
+    <div class="container ap-footer-grid">
+      <!-- 第一栏：机场Pro品牌介绍 + 小云猫陪伴提示 -->
+      <div class="ap-footer-col">
+        <a href="/" class="ap-footer-logo" aria-label={SITE.brandFull}>
+          <img src={SITE.logoLight} alt="AirportPro 机场Pro" width="210" height="44" />
+        </a>
+        <p class="ap-footer-slogan">{SITE.slogan} {SITE.subSlogan}</p>
+        <p class="ap-footer-desc">
+          AirportPro（机场Pro）用更清晰、温和、易读的方式整理 2026–2027 年机场推荐、12 家品牌档案、实付/折算双口径套餐与客户端教程，陪你绕开选购信息差。
+        </p>
+        <div class="ap-footer-pill mono">
+          资料基准：{SITE.updatedAt} · 收录品牌：12 家
+        </div>
+      </div>
+
+      <!-- 第二栏：机场推荐与品牌数据库 -->
+      <div class="ap-footer-col">
+        <h3>{FOOTER_COLUMNS.col2Title}</h3>
+        <ul>
+          {FOOTER_COLUMNS.col2Links.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 第三栏：线路知识与客户端教程 -->
+      <div class="ap-footer-col">
+        <h3>{FOOTER_COLUMNS.col3Title}</h3>
+        <ul>
+          {FOOTER_COLUMNS.col3Links.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="ap-footer-bottom">
+      <div class="container ap-footer-bottom-inner">
+        <nav class="ap-legal-nav" aria-label="治理与合规链接">
+          {FOOTER_COLUMNS.legalLinks.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+        <p class="ap-copyright">
+          © 2026–2027 {SITE.brandFull}（{SITE.domain}）· 仅供网络技术研究与消费信息参考，请遵守所在地法律法规。
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ap-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 3rem;
+  }
+
+  .ap-footer-wave svg {
+    width: 100%;
+    height: 44px;
+    display: block;
+  }
+
+  .ap-footer-body {
+    background: linear-gradient(180deg, #edf5ff 0%, #e7f6f4 100%);
+    border-top: 1px solid #d5e6fa;
+    color: var(--ap-ink-2);
+  }
+
+  .ap-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 2.5rem 2.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .ap-footer-grid {
+      grid-template-columns: 1.55fr 1fr 1fr;
+    }
+  }
+
+  .ap-footer-logo img {
+    height: 42px;
+    width: auto;
+    margin-bottom: 0.95rem;
+  }
+
+  .ap-footer-slogan {
+    color: var(--ap-sky-deep);
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .ap-footer-desc {
+    color: var(--ap-muted);
+    font-size: 0.88rem;
+    line-height: 1.72;
+    max-width: 46ch;
+  }
+
+  .ap-footer-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ap-sky-deep);
+    background: #ffffff;
+    border: 1px solid #cde1f9;
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+  }
+
+  .ap-footer-col h3 {
+    color: var(--ap-ink);
+    font-size: 0.96rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1.5px dashed #c6dcf5;
+  }
+
+  .ap-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.52rem;
+  }
+
+  .ap-footer-col li a {
+    color: var(--ap-ink-2);
+    font-size: 0.89rem;
+    font-weight: 600;
+  }
+
+  .ap-footer-col li a:hover {
+    color: var(--ap-accent-dark);
+  }
+
+  .ap-footer-bottom {
+    border-top: 1px solid #d1e3f8;
+    background: rgba(255, 255, 255, 0.58);
+    padding-block: 1.15rem;
+  }
+
+  .ap-footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 900px) {
+    .ap-footer-bottom-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .ap-legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.2rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .ap-legal-nav a {
+    color: var(--ap-muted);
+  }
+
+  .ap-legal-nav a:hover {
+    color: var(--ap-sky-deep);
+  }
+
+  .ap-copyright {
+    margin: 0;
+    font-size: 0.79rem;
+    color: var(--ap-muted);
+  }
+</style>

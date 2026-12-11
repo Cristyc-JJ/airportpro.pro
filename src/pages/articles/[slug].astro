@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const related = allArticles
+  .filter((a) => a.data.slug !== entry.data.slug && a.data.category === entry.data.category)
+  .slice(0, 4);
+
+const canonicalPath = `/articles/${entry.data.slug}/`;
+const fullTitle = `${entry.data.title}｜AirportPro 机场Pro`;
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '原创文章中心', item: `${SITE.url}/articles/` },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: `${SITE.url}${canonicalPath}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.pubDate,
+    dateModified: entry.data.updatedDate,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: `${SITE.url}${canonicalPath}`,
+    author: { '@type': 'Organization', name: SITE.brandFull },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.brandFull,
+      logo: { '@type': 'ImageObject', url: new URL(SITE.logoMark, SITE.url).href },
+    },
+  },
+];
+
+if (entry.data.isHowTo) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: entry.data.title,
+    description: entry.data.description,
+    step: tocHeadings
+      .filter((h) => h.depth === 2)
+      .slice(0, 6)
+      .map((h, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: h.text,
+        url: `${SITE.url}${canonicalPath}#${h.slug}`,
+      })),
+  });
+}
+---
+
+<BaseLayout
+  title={fullTitle}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '原创文章', href: '/articles/' }, { label: entry.data.title }]} />
+      <span class="badge badge-accent" style="margin-bottom:0.65rem;">{entry.data.category}</span>
+      <h1>{entry.data.title}</h1>
+      <p class="section-sub">{entry.data.description}</p>
+      <div class="page-meta-row mono">
+        <span>发布：{entry.data.pubDate}</span>
+        <span>更新：{entry.data.updatedDate}</span>
+        <span>预计阅读：{entry.data.readingMinutes} 分钟</span>
+        <span>主关键词：{entry.data.primaryKeyword}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editorial-layout">
+      <article class="prose">
+        <Content />
+
+        <div class="ap-milo-tip-box">
+          <div class="mt-head">编辑部阅读提示</div>
+          <p>
+            阅读完本篇后，可对照 <a href="/airport-ranking-2026-2027/">2026–2027 机场目录榜</a> 与 <a href="/brands/">12 家多维筛选数据库</a> 核对具体套餐；首次选购新品牌建议先以月付小包验证本地晚高峰表现，避免直接大额年付。
+          </p>
+        </div>
+      </article>
+
+      <aside>
+        <div class="toc-box">
+          <h3>文章目录</h3>
+          <ul class="toc-list">
+            {tocHeadings.map((h) => (
+              <li style={h.depth === 3 ? 'padding-left:0.85rem;font-size:0.82rem;' : ''}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+          <hr style="border:0;border-top:1px solid var(--ap-border);margin:1rem 0;" />
+          <div style="display:grid;gap:0.5rem;">
+            <a href="/airport-ranking-2026-2027/" class="btn btn-navy btn-sm">2026–2027 排行榜</a>
+            <a href="/brands/" class="btn btn-outline btn-sm">浏览 29 家品牌库</a>
+            <a href="/airport-pricing/" class="btn btn-outline btn-sm">套餐价格中心</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <h2>同专题延伸阅读</h2>
+        <div class="grid grid-2">
+          {related.map((r) => (
+            <a href={`/articles/${r.data.slug}/`} class="card card-hover">
+              <span class="badge badge-navy">{r.data.category}</span>
+              <h3 style="margin-top:0.5rem;">{r.data.title}</h3>
+              <p style="font-size:0.86rem;color:var(--ap-muted);margin:0;">{r.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

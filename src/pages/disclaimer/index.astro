@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="免责声明｜AirportPro 机场Pro" description="AirportPro 机场Pro 合规边界、价格变动与第三方服务免责声明。" canonicalPath="/disclaimer/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '免责声明' }]} />
+      <h1>免责声明与商业披露</h1>
+      <p class="section-sub">更新日期：{SITE.updatedAt}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:820px;">
+      <h2>1. 合法合规使用</h2>
+      <p>本站全部内容仅用于跨境网络技术研究、软件配置学习与消费信息透明度参考。访问者在使用任何网络工具时，须严格遵守所在地及业务所在国法律法规。</p>
+      <h2>2. 第三方服务风险提示</h2>
+      <p>机场与代理服务属于高动态变化的虚拟网络商品，存在线路波动、域名变更乃至停止运营的风险。AirportPro 强烈建议用户首单选择月付验证，并自行做好资金与数据风控；本站不对任何第三方服务商的履约结果承担担保责任。</p>
+      <h2>3. 官方入口与合作关系口径</h2>
+      <p>本站收录的品牌注册链接均来自对应官方入口记录；如未来某条目存在明确联盟或商业合作关系，将在对应位置清晰披露，且不影响六级资料状态与风险观察的客观标注。</p>
+    </div>
+  </section>
+</BaseLayout>

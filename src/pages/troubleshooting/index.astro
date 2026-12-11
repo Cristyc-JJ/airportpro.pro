@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const title = '机场使用问题中心：连接失败、订阅失效、晚高峰卡顿与流量异常排查｜AirportPro';
+const description =
+  'AirportPro 机场使用问题中心汇总节点连接失败、订阅链接失效、晚高峰速度下降、流量消耗异常与客户端配置错误的系统化排查指南。';
+
+const issues = [
+  { tag: '连接故障', title: '机场节点连接失败怎么办', href: '/articles/airport-node-connection-failed-troubleshooting/', desc: '5 步定位套餐到期、时间偏差、DNS 污染与入口变更。' },
+  { tag: '订阅报错', title: '机场订阅链接失效怎么办', href: '/articles/airport-subscription-link-expired-fixes/', desc: '解决 403、502、超时与订阅域名被屏蔽后的恢复方法。' },
+  { tag: '速度波动', title: '机场晚高峰速度慢怎么办', href: '/articles/airport-peak-hour-slow-speed-fixes/', desc: '区分本地宽带晚高峰丢包与机场出口拥堵。' },
+  { tag: '流量排查', title: '机场流量消耗异常如何排查与止损', href: '/articles/airport-abnormal-traffic-consumption-fixes/', desc: '排查高倍率节点、全局模式误开、后台云盘与订阅泄露。' },
+  { tag: '状态核验', title: '如何判断机场服务是否正常', href: '/articles/how-to-verify-airport-service-status/', desc: '区分临时维护、域名屏蔽与“挂站收款”失联风险。' },
+  { tag: '风险方法', title: '机场风险观察与服务状态核验方法', href: '/articles/airport-risk-watch-and-verification-methodology/', desc: '了解 AirportPro 六级资料状态与止损迁移思路。' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场使用问题中心', item: `${SITE.url}/troubleshooting/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/troubleshooting/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:center;">
+      <div>
+        <Breadcrumb items={[{ label: '机场使用问题中心' }]} />
+        <span class="section-kicker">TROUBLESHOOTING HUB</span>
+        <h1>机场使用问题中心：连接、订阅、速率与流量排障</h1>
+        <p class="section-sub">
+          遇到节点超时或速度变慢时，先按症状快速分流定位本地与服务端原因，再决定是刷新订阅还是切换备用通道。
+        </p>
+      </div>
+      <div>
+        <img
+          src="/images/anime/illust-troubleshoot-milo.svg"
+          alt="小云猫机器人 Milo 机场故障排查插画"
+          width="360"
+          height="220"
+          style="width:100%;max-width:360px;margin-left:auto;border-radius:22px;"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {issues.map((it) => (
+          <a href={it.href} class="card card-hover">
+            <span class="badge badge-accent" style="margin-bottom:0.5rem;">{it.tag}</span>
+            <h3>{it.title}</h3>
+            <p style="font-size:0.89rem;color:var(--ap-muted);margin-bottom:0.6rem;">{it.desc}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--ap-sky-deep);">查看完整排查步骤 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

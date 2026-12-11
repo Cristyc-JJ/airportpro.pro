@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="小云猫机器人 Milo 在云端寻找丢失页面的 404 插画">
+  <rect width="360" height="220" rx="28" fill="#F2F7FD" stroke="#D2E4FA" stroke-width="2"/>
+  <path d="M88 170C88 152 104 140 122 142C132 126 154 120 176 126C198 120 220 128 230 144C248 142 264 154 264 170C264 184 252 194 236 194H116C100 194 88 184 88 170Z" fill="#FFFFFF" stroke="#CBE1FA" stroke-width="2"/>
+  <!-- Cute Confused Robot Cat -->
+  <path d="M148 88L142 62L168 78Z" fill="#4A90E2"/>
+  <path d="M212 88L218 62L192 78Z" fill="#4A90E2"/>
+  <rect x="142" y="78" width="76" height="62" rx="26" fill="#FFFFFF" stroke="#4A90E2" stroke-width="2.5"/>
+  <rect x="154" y="94" width="52" height="32" rx="14" fill="#233B5D"/>
+  <text x="180" y="115" text-anchor="middle" fill="#6BF0E0" font-family="ui-monospace, monospace" font-size="14" font-weight="800">O_o</text>
+  <text x="278" y="76" fill="#FF8A65" font-family="ui-monospace, monospace" font-size="22" font-weight="800">404</text>
+  <path d="M84 62L87 70L95 73L87 76L84 84L81 76L73 73L81 70L84 62Z" fill="#F6C84C"/>
+</svg>

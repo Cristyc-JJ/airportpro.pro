@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="服务条款｜AirportPro 机场Pro" description="AirportPro 机场Pro 网站内容使用规范与服务条款。" canonicalPath="/terms/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '服务条款' }]} />
+      <h1>服务条款</h1>
+      <p class="section-sub">更新日期：{SITE.updatedAt}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:820px;">
+      <h2>1. 信息参考性质</h2>
+      <p>AirportPro 仅提供网络代理技术科普、机场品牌公开资料整理与消费决策方法，不直接销售任何代理流量、节点或 VPN 服务。</p>
+      <h2>2. 资料时效性</h2>
+      <p>各机场品牌的套餐价格、流量配额、优惠码与线路配置可能随时调整。本站标注的快照日期仅反映整理当日情况，最终以品牌官方结算页面条款为准。</p>
+      <h2>3. 版权与转载</h2>
+      <p>本站原创文章、视觉图表与结构化整理内容受版权保护，未经许可不得批量镜像、洗稿或冒用 AirportPro 品牌标识。</p>
+    </div>
+  </section>
+</BaseLayout>

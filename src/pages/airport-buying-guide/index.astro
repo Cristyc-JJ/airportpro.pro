@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const title = '机场选购研究中心：新手入门、月付年付、倍率与预算规划｜AirportPro 机场Pro';
+const description =
+  'AirportPro 机场选购研究中心系统梳理新手机场选购、月付与年付取舍、不限时流量包、节点倍率计算、多设备支持判断、购前四项核对与续费注意事项。';
+
+const guides = [
+  { tag: '新手必读', title: '新手机场推荐：第一次购买前需要了解什么', href: '/articles/beginner-airport-buying-guide-2027/', desc: '零基础入门路线：客户端、订阅链接、预算与避坑红线。' },
+  { tag: '周期决策', title: '机场月付和年付怎么选', href: '/articles/airport-monthly-vs-annual-plan-guide/', desc: '量化首单试错成本与年付折算收益的分界线。' },
+  { tag: '备用方案', title: '机场不限时流量包选购指南', href: '/articles/airport-no-expiry-traffic-pack-guide/', desc: '低频刚需与主力之外“第二备胎”的理性买法。' },
+  { tag: '流量核算', title: '机场倍率与流量计算方法', href: '/articles/airport-multiplier-and-traffic-calculation/', desc: '看懂 0.5×、1×、2× 倍率对真实有效流量的影响。' },
+  { tag: '多端并发', title: '机场多设备支持如何判断', href: '/articles/airport-multi-device-limit-guide/', desc: '区分“不限设备”声明与禁止拼车共享的真实条款边界。' },
+  { tag: '续费变更', title: '机场续费与套餐变更需要注意什么', href: '/articles/airport-renewal-and-plan-upgrade-guide/', desc: '避免提前续费清空余量、折后原价跳涨与自动扣费陷阱。' },
+  { tag: '购前核对', title: '机场购买前核对清单', href: '/articles/airport-pre-purchase-checklist/', desc: '下单前 2 分钟核对价格、周期、客户端与退款条款。' },
+  { tag: '横向比价', title: '机场套餐价格比较方法', href: '/articles/how-to-compare-airport-plan-pricing/', desc: '用真实有效单 GB 成本替代失真的低价宣传口径。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '机场选购研究中心', item: `${SITE.url}/airport-buying-guide/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'AirportPro 机场选购研究专题列表',
+    numberOfItems: guides.length,
+    itemListElement: guides.map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: g.title,
+      url: `${SITE.url}${g.href}`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/airport-buying-guide/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:center;">
+      <div>
+        <Breadcrumb items={[{ label: '机场选购研究中心' }]} />
+        <span class="section-kicker">BUYING RESEARCH CENTER</span>
+        <h1>机场选购研究中心：从预算规划到购前核对</h1>
+        <p class="section-sub">
+          不盲目跟风“第一名”，先按月流量、设备数、计费周期与容错预期建立自己的选购模型，再对照 12 家品牌档案下单。
+        </p>
+      </div>
+      <div>
+        <img
+          src="/images/anime/illust-buying-guide.svg"
+          alt="小云猫机器人 Milo 机场选购核对清单插画"
+          width="360"
+          height="220"
+          style="width:100%;max-width:360px;margin-left:auto;border-radius:22px;"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {guides.map((g) => (
+          <a href={g.href} class="card card-hover">
+            <span class="badge badge-navy" style="margin-bottom:0.5rem;">{g.tag}</span>
+            <h3>{g.title}</h3>
+            <p style="font-size:0.89rem;color:var(--ap-muted);margin-bottom:0.6rem;">{g.desc}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--ap-accent-dark);">阅读专题研究 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

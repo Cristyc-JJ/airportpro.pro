@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const title = '关于我们｜AirportPro 机场Pro';
+const description = '了解 AirportPro（机场Pro）的编辑定位、五维评测标准、六级证据状态体系与信息透明原则。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于我们' }]} />
+      <h1>关于 AirportPro 机场Pro</h1>
+      <p class="section-sub">{SITE.slogan} {SITE.subSlogan}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:820px;">
+      <h2>一、我们的定位</h2>
+      <p>AirportPro（机场Pro，域名 <code>airportpro.pro</code>）是一个专注于 2026–2027 年机场推荐、品牌数据库、套餐价格比较、线路技术解析、客户端教程与风险观察的专业评测门户。</p>
+      <h2>二、核心编辑原则</h2>
+      <ul>
+        <li><strong>口径透明</strong>：严格区分实际首次支付金额与折算月均价，区分每月重置流量与一次性不限时总流量。</li>
+        <li><strong>证据分级</strong>：采用六级资料状态（资料已核实 / 实测已完成 / 证据待补 / 风险观察 / 历史记录 / 暂停推荐），绝不伪造晚高峰实测、虚构评分或把资料待补误标为风险。</li>
+        <li><strong>客观展示顺序</strong>：列表默认按编辑整理序排列，不代表主观性能排名，所有表格支持用户自主按价格与线路筛选排序。</li>
+      </ul>
+      <h2>三、联系编辑部</h2>
+      <p>如需提交品牌信息变更、价格修正或服务异常证据，请访问 <a href="/corrections/">内容纠错页面</a> 或致信 <code>{SITE.email}</code>。</p>
+    </div>
+  </section>
+</BaseLayout>

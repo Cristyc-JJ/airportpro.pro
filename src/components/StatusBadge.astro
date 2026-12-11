@@ -1,0 +1,15 @@
+---
+import { STATUS_META, type EvidenceStatus } from '../data/site';
+
+interface Props {
+  status: EvidenceStatus;
+  showTitle?: boolean;
+}
+
+const { status, showTitle = true } = Astro.props;
+const meta = STATUS_META[status];
+---
+
+<span class:list={['badge', meta.cssClass]} title={showTitle ? meta.shortDesc : undefined}>
+  {meta.label}
+</span>

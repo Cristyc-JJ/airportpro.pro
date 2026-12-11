@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { BRANDS, formatPrice, type AirportBrand } from '../../data/brands';
+import { SITE, STATUS_META } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.id },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: AirportBrand;
+}
+
+const { brand } = Astro.props;
+const statusInfo = STATUS_META[brand.evidenceStatus];
+const otherBrands = BRANDS.filter((b) => b.id !== brand.id).slice(0, 4);
+
+const title = `${brand.name}（${brand.enName}）机场套餐、线路架构与使用指南｜AirportPro 机场Pro`;
+const description = `${brand.name}（${brand.enName}）独立品牌档案：汇总${brand.lineTypes.join('/')}线路资料、月付/年付/一次性套餐价格表、协议与客户端兼容性、设备支持、跨源核验状态与购买前注意事项。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '机场品牌数据库', item: `${SITE.url}/brands/` },
+      { '@type': 'ListItem', position: 3, name: `${brand.name} ${brand.enName}`, item: `${SITE.url}/brands/${brand.id}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${brand.name}（${brand.enName}）机场套餐、线路架构与使用指南`,
+    description,
+    datePublished: brand.snapshotDate,
+    dateModified: brand.verifiedAt,
+    author: { '@type': 'Organization', name: SITE.brandFull },
+    publisher: { '@type': 'Organization', name: SITE.brandFull },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={`/brands/${brand.id}/`} ogType="article" jsonLd={jsonLd}>
+  <!-- A. 品牌 Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场品牌数据库', href: '/brands/' }, { label: `${brand.name} ${brand.enName}` }]} />
+
+      <div class="bd-hero">
+        <div class="bd-hero-left">
+          <BrandLogo src={brand.logo} code={brand.code} name={brand.name} accent={brand.accent} size="lg" />
+          <div>
+            <div class="bd-title-row">
+              <span class="mono bd-ord">#{String(brand.order).padStart(2, '0')}</span>
+              <h1>{brand.name}（{brand.enName}）机场套餐、线路与使用指南</h1>
+            </div>
+            <div class="bd-badges">
+              {brand.isPrimaryFeatured && <span class="badge badge-accent">AirportPro 唯一重点推荐</span>}
+              <StatusBadge status={brand.evidenceStatus} />
+              {brand.lineTypes.map((lt) => <span class="badge badge-navy">{lt}</span>)}
+              {brand.conflicts.length > 0 && <span class="badge status-risk_watch">含跨源价格/参数差异</span>}
+            </div>
+            <p class="bd-line-summary">{brand.lineSummary}</p>
+          </div>
+        </div>
+
+        <div class="bd-hero-actions">
+          {brand.ctaEnabled ? (
+            <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往官方注册入口 ↗
+            </a>
+          ) : (
+            <span class="badge status-pending_evidence" style="padding:0.55rem 0.9rem;font-size:0.85rem;">
+              官方入口核验中（暂未开放 CTA）
+            </span>
+          )}
+          <a href="/airport-pricing/" class="btn btn-outline">横向套餐对比</a>
+        </div>
+      </div>
+
+      <p class="section-sub" style="margin-top:0.9rem;">{brand.summary}</p>
+      <div class="page-meta-row mono">
+        <span>目录顺序：#{String(brand.order).padStart(2, '0')}（非性能排名）</span>
+        <span>核验日期：{brand.verifiedAt}</span>
+        <span>资料来源：{brand.sourceRef}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editorial-layout">
+      <div class="prose">
+        {!brand.ctaEnabled && brand.candidateUrlNote && (
+          <div class="callout callout-warn" style="margin-bottom:1.5rem;">
+            <strong>入口安全与核验提示：</strong>{brand.candidateUrlNote}
+          </div>
+        )}
+
+        {brand.urlProtocol === 'HTTP' && (
+          <div class="callout callout-warn" style="margin-bottom:1.5rem;">
+            <strong>原始协议提示：</strong>用户提供的原始注册入口采用 <code>HTTP</code> 协议，本站按规范未擅自改写为 HTTPS；请访问时留意浏览器安全提示并勿复用常用主力密码。
+          </div>
+        )}
+
+        <!-- B. 品牌基本资料 -->
+        <h2 id="sec-basic">一、品牌基本资料与独立简介</h2>
+        {brand.detailedIntro.map((para) => <p>{para}</p>)}
+
+        <div class="table-wrap" style="margin-block:1.25rem;">
+          <table class="data-table">
+            <tbody>
+              <tr><th>中文名称</th><td>{brand.name}</td><th>英文名称 / 别名</th><td>{brand.enName}（{brand.aliases.join(' / ')}）</td></tr>
+              <tr><th>品牌定位</th><td>{brand.positioning}</td><th>资料状态</th><td>{statusInfo.label}</td></tr>
+              <tr><th>设备支持限制</th><td>{brand.deviceLimit}</td><th>客服与公告</th><td>{brand.supportChannel} / {brand.announcementNote}</td></tr>
+              <tr><th>退款与试用</th><td>退款：{brand.refundPolicy}；试用：{brand.trialPolicy}</td><th>重置与更新</th><td>{brand.resetPolicy}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- C. 线路与节点信息 -->
+        <h2 id="sec-lines">二、线路架构与节点信息</h2>
+        <p>{brand.lineArchitecture}</p>
+        <ul>
+          <li><strong>线路类型</strong>：{brand.lineTypes.join(' / ')}（参考资料整理，实际各套餐节点请以面板分组为准）。</li>
+          <li><strong>节点数量</strong>：{brand.nodeCount}。</li>
+          <li><strong>节点地区</strong>：{brand.regions.join('、')}。</li>
+          <li><strong>节点倍率</strong>：{brand.multiplierNote}。</li>
+          <li><strong>多入口冗余</strong>：{brand.multiEntryNote}。</li>
+          <li><strong>线路带宽资料</strong>：{brand.bandwidthNote}。</li>
+        </ul>
+
+        <!-- D. 套餐价格表 -->
+        <h2 id="sec-plans">三、套餐价格表（严格区分月付 / 年付 / 一次性）</h2>
+        <p>
+          所有周期套餐均同时标明「实际支付金额」与「折算月均价」；一次性不限时流量包不参与月均折算。未取得可靠数据的字段明确显示「官网待核实」。
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>周期类型</th>
+                <th>实际支付金额</th>
+                <th>折算月均</th>
+                <th>流量配额</th>
+                <th>有效期 / 重置</th>
+                <th>倍率</th>
+                <th>核验状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong><div style="font-size:0.74rem;color:var(--ap-muted);">{p.sourceNote}</div></td>
+                  <td><span class="badge badge-neutral">{p.billingCycle}</span></td>
+                  <td class="num"><strong>{p.priceText}</strong></td>
+                  <td class="num">{p.monthlyEquivalent != null ? `${formatPrice(p.monthlyEquivalent)}/月` : '一次性不折算'}</td>
+                  <td class="num">{p.quotaText}</td>
+                  <td>{p.validity}（{p.quotaPeriod}）</td>
+                  <td>{p.multiplier}</td>
+                  <td><span class="badge badge-navy mono">{p.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.86rem;color:var(--ap-muted);margin-top:0.75rem;">
+          <strong>续费与优惠说明：</strong>{brand.renewalNote} {brand.couponNote}（价格更新时间：{brand.priceUpdatedAt}）
+        </p>
+
+        {brand.conflicts.length > 0 && (
+          <div class="callout callout-warn" style="margin-top:1.25rem;">
+            <strong>跨源资料冲突透明披露（{brand.conflicts.length} 项）：</strong>
+            <ul style="margin:0.5rem 0 0;padding-left:1.2rem;">
+              {brand.conflicts.map((cf) => (
+                <li>
+                  <strong>{cf.field}</strong>：{cf.sourceA} 记录为 <code>{cf.valueA}</code>；{cf.sourceB} 记录为 <code>{cf.valueB}</code>。处理规则：{cf.resolution}。
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- E. 协议和客户端支持 -->
+        <h2 id="sec-proto">四、协议支持与客户端兼容（严格分列）</h2>
+        <div class="grid grid-2" style="margin-block:1rem;">
+          <div class="card">
+            <h3>传输协议（Protocol）</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
+              {brand.protocols.map((pr) => <span class="badge badge-navy">{pr}</span>)}
+            </div>
+            <p style="font-size:0.84rem;color:var(--ap-muted);margin:0;">协议决定节点加密与传输方式，具体节点协议以官方订阅实际下发为准。</p>
+          </div>
+          <div class="card">
+            <h3>兼容客户端（Client）</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
+              {brand.clients.map((cl) => <span class="badge badge-neutral">{cl}</span>)}
+            </div>
+            <p style="font-size:0.84rem;color:var(--ap-muted);margin:0;">{brand.subscriptionFormat}</p>
+          </div>
+        </div>
+
+        <!-- F. 设备兼容性 -->
+        <h2 id="sec-devices">五、设备平台兼容性</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          {brand.devices.map((d) => <span class="badge badge-neutral">{d}</span>)}
+        </div>
+        <p>通过通用订阅搭配对应平台的开源或主流客户端，可覆盖上述操作系统；并发在线设备数限制以官方套餐条款为准（当前记录：{brand.deviceLimit}）。</p>
+
+        <!-- G. 使用场景 -->
+        <h2 id="sec-scenarios">六、适用使用场景（基于公开资料，非实测背书）</h2>
+        <div class="grid grid-2" style="margin-block:0.85rem;">
+          {brand.scenarios.map((sc) => (
+            <div class="card">
+              <h3 style="font-size:1rem;">{sc.name}</h3>
+              <p style="font-size:0.88rem;margin:0;">{sc.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- H. 套餐选择说明 -->
+        <h2 id="sec-selection">七、套餐选择说明</h2>
+        <ul>
+          {brand.planSelectionGuide.map((tip) => <li>{tip}</li>)}
+        </ul>
+
+        <!-- I. 注意事项 -->
+        <h2 id="sec-caveats">八、购买与使用注意事项</h2>
+        <ul>
+          {brand.serviceCaveats.map((cav) => <li>{cav}</li>)}
+          <li>严禁把参考网站的历史折后价当成长期固定价，实际价格与流量条款请以官方结账页面为准。</li>
+        </ul>
+
+        <!-- J. 常见问题 -->
+        <h2 id="sec-faq">九、{brand.name} 常见问题</h2>
+        <div style="display:grid;gap:0.65rem;">
+          {brand.faqs.map((fq) => (
+            <details class="faq-item">
+              <summary>{fq.q}</summary>
+              <div class="faq-body"><p style="margin:0;">{fq.a}</p></div>
+            </details>
+          ))}
+        </div>
+
+        <!-- K. 更新记录 -->
+        <h2 id="sec-updates">十、档案更新记录</h2>
+        <ul>
+          {brand.updateLogs.map((u) => (
+            <li><span class="mono">{u.date}</span>：{u.summary}</li>
+          ))}
+        </ul>
+
+        <!-- L. 相关教程 -->
+        <h2 id="sec-tutorials">十一、相关客户端与选购教程</h2>
+        <ul>
+          <li><a href="/articles/clash-verge-rev-subscription-tutorial/">Clash Verge Rev 机场订阅完整教程（Windows / macOS）</a></li>
+          <li><a href="/articles/shadowrocket-airport-import-tutorial/">Shadowrocket（小火箭）iOS 导入与分流教程</a></li>
+          <li><a href="/articles/airport-pre-purchase-checklist/">机场购买前四项必核对清单</a></li>
+          <li><a href="/articles/airport-monthly-vs-annual-plan-guide/">机场月付和年付怎么选</a></li>
+        </ul>
+
+        <!-- M. 官方注册入口 -->
+        <h2 id="sec-register">十二、官方注册入口</h2>
+        <div class="card" style="background:var(--ap-surface-alt);">
+          <p style="margin-bottom:0.75rem;">
+            <strong>{brand.name}（{brand.enName}）指定官方入口：</strong>
+            {brand.ctaEnabled ? (
+              <span>已完整保留原始域名、路径、Hash 路由与注册参数，未擅自拼接参考站优惠码。</span>
+            ) : (
+              <span>候选地址尚未通过完整注册页核验，按 AirportPro 规范暂未开放直接跳转 CTA。</span>
+            )}
+          </p>
+          {brand.ctaEnabled ? (
+            <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往 {brand.name} 官方注册页 ↗
+            </a>
+          ) : (
+            <span class="badge status-pending_evidence" style="padding:0.5rem 0.85rem;">入口核验中 · 暂未开放直接跳转</span>
+          )}
+        </div>
+      </div>
+
+      <aside>
+        <div class="toc-box">
+          <h3>本页档案目录（A–M）</h3>
+          <ul class="toc-list">
+            <li><a href="#sec-basic">一、品牌基本资料</a></li>
+            <li><a href="#sec-lines">二、线路与节点信息</a></li>
+            <li><a href="#sec-plans">三、套餐价格表</a></li>
+            <li><a href="#sec-proto">四、协议与客户端</a></li>
+            <li><a href="#sec-devices">五、设备兼容性</a></li>
+            <li><a href="#sec-scenarios">六、适用场景</a></li>
+            <li><a href="#sec-selection">七、套餐选择说明</a></li>
+            <li><a href="#sec-caveats">八、注意事项</a></li>
+            <li><a href="#sec-faq">九、常见问题</a></li>
+            <li><a href="#sec-updates">十、更新记录</a></li>
+            <li><a href="#sec-tutorials">十一、相关教程</a></li>
+            <li><a href="#sec-register">十二、官方注册入口</a></li>
+          </ul>
+          <hr style="border:0;border-top:1px solid var(--ap-border);margin:1rem 0;" />
+          <a href="/brands/" class="btn btn-outline btn-sm" style="width:100%;">返回 12 家品牌库</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>继续浏览其他收录品牌</h2>
+      <div class="grid grid-4">
+        {otherBrands.map((rb) => (
+          <a href={`/brands/${rb.id}/`} class="card card-hover">
+            <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.45rem;">
+              <BrandLogo src={rb.logo} code={rb.code} name={rb.name} accent={rb.accent} size="sm" />
+              <div>
+                <span class="mono" style="font-size:0.74rem;color:var(--ap-accent);">#{String(rb.order).padStart(2, '0')}</span>
+                <h3 style="margin:0;font-size:0.98rem;">{rb.name}</h3>
+              </div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--ap-muted);margin:0;">
+              月付 {formatPrice(rb.minMonthlyPrice)} 起 · 查看独立档案 →
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bd-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .bd-hero-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .bd-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .bd-title-row h1 {
+    margin-bottom: 0.35rem;
+  }
+
+  .bd-ord {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ap-accent);
+  }
+
+  .bd-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .bd-line-summary {
+    font-size: 0.88rem;
+    color: var(--ap-navy);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .bd-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

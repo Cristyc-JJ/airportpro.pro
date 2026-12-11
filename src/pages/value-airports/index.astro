@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { getBrandsByCategory } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const brands = getBrandsByCategory('value');
+const title = '高性价比机场推荐（2026–2027）：单GB成本、流量配额与线路均衡对比｜AirportPro';
+const description =
+  'AirportPro 高性价比机场推荐专题，通过月付实付价、年付折算价、单GB流量成本与线路架构四维交叉筛选，帮你找到真正划算而非单纯廉价的机场方案。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '高性价比机场推荐', item: `${SITE.url}/value-airports/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/value-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '高性价比机场' }]} />
+      <span class="section-kicker">HIGH VALUE RATIO · COST VS LINE</span>
+      <h1>高性价比机场推荐：在价格、流量与稳定度之间找到平衡点</h1>
+      <p class="section-sub">
+        共筛选 {brands.length} 家在 100GB+ 月付档或轻量年付档具备较高流量性价比的品牌。真正的高性价比是“常用 1× 节点在晚高峰能跑满需求”，而非标称超大流量却频繁超时。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RankingTable brands={brands} tableId="value-table" />
+    </div>
+  </section>
+</BaseLayout>

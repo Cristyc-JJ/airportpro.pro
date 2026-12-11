@@ -1,0 +1,257 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import StatusBadge from './StatusBadge.astro';
+import { formatPrice, type AirportBrand } from '../data/brands';
+
+interface Props {
+  brands: AirportBrand[];
+  showFilters?: boolean;
+  tableId?: string;
+}
+
+const { brands, showFilters = true, tableId = 'ap-ranking-table' } = Astro.props;
+---
+
+<div class="ap-ranking-wrap" data-table-wrap={tableId}>
+  {showFilters && (
+    <div class="ap-controls">
+      <div class="ap-search-box">
+        <label for={`${tableId}-q`} class="sr-only">搜索机场品牌、英文名、别名或线路</label>
+        <input
+          id={`${tableId}-q`}
+          type="search"
+          placeholder="搜索中文名、英文名、别名、线路或协议..."
+          data-filter-search
+        />
+      </div>
+      <div class="filter-bar" role="group" aria-label="快捷筛选">
+        <button type="button" class="chip is-active" data-filter-chip="all" aria-pressed="true">全部（{brands.length}）</button>
+        <button type="button" class="chip" data-filter-chip="iplc" aria-pressed="false">IPLC 专线</button>
+        <button type="button" class="chip" data-filter-chip="iepl" aria-pressed="false">IEPL 专线</button>
+        <button type="button" class="chip" data-filter-chip="bgp" aria-pressed="false">BGP / 中转</button>
+        <button type="button" class="chip" data-filter-chip="onetime" aria-pressed="false">含一次性流量包</button>
+      </div>
+    </div>
+  )}
+
+  <div class="table-wrap">
+    <table class="data-table" id={tableId}>
+      <thead>
+        <tr>
+          <th>目录序 / 品牌</th>
+          <th>资料状态</th>
+          <th>线路与协议</th>
+          <th>月付起步（实付）</th>
+          <th>年付起步（实付 / 折算）</th>
+          <th>一次性不限时包</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brands.map((b) => (
+          <tr
+            data-brand-row
+            data-search={`${b.name} ${b.enName} ${b.aliases.join(' ')} ${b.lineTypes.join(' ')} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
+            data-tags={[
+              b.lineTypes.includes('IPLC') ? 'iplc' : '',
+              b.lineTypes.includes('IEPL') ? 'iepl' : '',
+              b.lineTypes.includes('BGP') || b.lineTypes.includes('中转') ? 'bgp' : '',
+              b.hasOneTime ? 'onetime' : '',
+            ].filter(Boolean).join(',')}
+          >
+            <td>
+              <div class="t-brand">
+                <BrandLogo src={b.logo} code={b.code} name={b.name} accent={b.accent} size="sm" />
+                <div>
+                  <a href={`/brands/${b.id}/`} class="t-brand-name">
+                    <span class="mono t-order">#{String(b.order).padStart(2, '0')}</span> {b.name}
+                  </a>
+                  {b.isPrimaryFeatured && <span class="badge badge-accent" style="margin-left:0.35rem;">唯一重点推荐</span>}
+                  <div class="t-sub mono">{b.enName} · {b.nodeCount.split('（')[0]} 节点</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <StatusBadge status={b.evidenceStatus} />
+              {b.conflicts.length > 0 && <div class="t-sub" style="color:var(--ap-accent-dark);">含跨源冲突记录</div>}
+            </td>
+            <td>
+              <div class="t-tags">
+                {b.lineTypes.slice(0, 2).map((lt) => (
+                  <span class="badge badge-navy">{lt}</span>
+                ))}
+              </div>
+              <div class="t-sub">{b.protocols.join(' / ')}</div>
+            </td>
+            <td class="num">
+              {b.minMonthlyPrice != null ? (
+                <>
+                  <strong>{formatPrice(b.minMonthlyPrice)}</strong>
+                  <div class="t-sub">{b.minMonthlyQuota}</div>
+                </>
+              ) : (
+                <span class="t-muted">官网待核实</span>
+              )}
+            </td>
+            <td class="num">
+              {b.minAnnualPrice != null ? (
+                <>
+                  <strong>{formatPrice(b.minAnnualPrice)}/年</strong>
+                  <div class="t-sub">
+                    {b.minAnnualMonthlyEq != null ? `折合 ${formatPrice(b.minAnnualMonthlyEq)}/月` : ''}
+                  </div>
+                </>
+              ) : (
+                <span class="t-muted">官网待核实</span>
+              )}
+            </td>
+            <td class="num">
+              {b.hasOneTime && b.minOneTimePrice != null ? (
+                <>
+                  <strong>{formatPrice(b.minOneTimePrice)}</strong>
+                  <div class="t-sub">{b.minOneTimeQuota}</div>
+                </>
+              ) : (
+                <span class="t-muted">官网待核实</span>
+              )}
+            </td>
+            <td>
+              <div class="t-actions">
+                <a href={`/brands/${b.id}/`} class="btn btn-navy btn-sm">详情</a>
+                {b.ctaEnabled ? (
+                  <a href={b.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    官网
+                  </a>
+                ) : (
+                  <span class="badge status-pending_evidence">待核验</span>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="t-footnote">
+    口径说明：目录顺序严格遵循 AirportPro 收录序列，不代表性能排名；边缘节点（EdgeNova）为全站唯一重点推荐品牌，其余 11 家均为平等收录档案。表格严格区分实际支付金额与折算月均价，未确认字段均标为「官网待核实」。
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-table-wrap]').forEach((wrap) => {
+    const searchInput = wrap.querySelector<HTMLInputElement>('[data-filter-search]');
+    const chips = wrap.querySelectorAll<HTMLButtonElement>('[data-filter-chip]');
+    const tbody = wrap.querySelector('tbody');
+    if (!tbody) return;
+
+    let activeTag = 'all';
+
+    const apply = () => {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('[data-brand-row]'));
+      rows.forEach((row) => {
+        const hay = row.dataset.search ?? '';
+        const tags = (row.dataset.tags ?? '').split(',');
+        const matchQ = !q || hay.includes(q);
+        const matchTag = activeTag === 'all' || tags.includes(activeTag);
+        row.hidden = !(matchQ && matchTag);
+      });
+    };
+
+    searchInput?.addEventListener('input', apply);
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeTag = chip.dataset.filterChip ?? 'all';
+        chips.forEach((c) => {
+          const on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        apply();
+      });
+    });
+  });
+</script>
+
+<style>
+  .ap-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-radius: var(--ap-radius);
+  }
+
+  .ap-controls .filter-bar {
+    margin-bottom: 0;
+  }
+
+  .ap-search-box {
+    flex: 1 1 240px;
+  }
+
+  .ap-search-box input {
+    width: 100%;
+    padding: 0.5rem 0.78rem;
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--ap-radius-sm);
+    font-size: 0.88rem;
+    background: var(--ap-bg);
+    color: var(--ap-ink);
+  }
+
+  .t-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .t-brand-name {
+    font-weight: 800;
+    color: var(--ap-ink);
+    white-space: nowrap;
+  }
+
+  .t-order {
+    color: var(--ap-accent);
+    font-size: 0.8rem;
+  }
+
+  .t-sub {
+    font-size: 0.75rem;
+    color: var(--ap-muted);
+    margin-top: 0.12rem;
+    white-space: nowrap;
+  }
+
+  .t-muted {
+    font-size: 0.82rem;
+    color: var(--ap-muted);
+  }
+
+  .t-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .t-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .t-footnote {
+    font-size: 0.8rem;
+    color: var(--ap-muted);
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+  }
+</style>

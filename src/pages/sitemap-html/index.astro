@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<BaseLayout title="HTML 站点地图｜AirportPro 机场Pro" description="AirportPro 机场Pro 全站核心频道、12家品牌档案与30篇原创文章完整目录。" canonicalPath="/sitemap-html/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'HTML Sitemap' }]} />
+      <h1>全站 HTML 站点地图</h1>
+      <p class="section-sub">一键直达 AirportPro 全部核心专题、品牌评测档案、原创文章与治理页面。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-3">
+      <div class="card">
+        <h2>核心频道与专题</h2>
+        <ul>
+          <li><a href="/">首页（2026–2027机场推荐）</a></li>
+          <li><a href="/airport-ranking-2026-2027/">2026–2027 机场推荐排行榜</a></li>
+          <li><a href="/stable-airports/">稳定机场推荐</a></li>
+          <li><a href="/best-airports/">好用机场推荐</a></li>
+          <li><a href="/value-airports/">高性价比机场</a></li>
+          <li><a href="/cheap-airports/">便宜机场推荐</a></li>
+          <li><a href="/vpn-airports/">VPN 机场推荐</a></li>
+          <li><a href="/tizi-recommend/">梯子推荐专题</a></li>
+          <li><a href="/clash-airports/">Clash 机场推荐</a></li>
+          <li><a href="/airport-pricing/">机场套餐价格中心</a></li>
+          <li><a href="/airport-buying-guide/">机场选购研究中心</a></li>
+          <li><a href="/airport-lines/">机场线路图鉴</a></li>
+          <li><a href="/brands/">机场品牌数据库</a></li>
+          <li><a href="/reviews/">机场测评中心</a></li>
+          <li><a href="/data-methodology/">机场资料核验中心</a></li>
+          <li><a href="/risk-watch/">机场风险观察</a></li>
+          <li><a href="/troubleshooting/">机场使用问题中心</a></li>
+          <li><a href="/clients/">客户端教程中心</a></li>
+          <li><a href="/articles/">原创文章中心</a></li>
+          <li><a href="/faq/">FAQ 知识中心</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>12 家品牌独立档案</h2>
+        <ul>
+          {BRANDS.map((b) => (
+            <li><a href={`/brands/${b.id}/`}>#{String(b.order).padStart(2, '0')} {b.name}（{b.enName}）</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>{articles.length} 篇原创深度文章</h2>
+        <ul>
+          {articles.map((a) => (
+            <li><a href={`/articles/${a.data.slug}/`}>{a.data.title}</a></li>
+          ))}
+        </ul>
+        <h3 style="margin-top:1.25rem;">治理与合规</h3>
+        <ul>
+          <li><a href="/about/">关于我们</a></li>
+          <li><a href="/privacy/">隐私政策</a></li>
+          <li><a href="/terms/">服务条款</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+          <li><a href="/corrections/">内容纠错</a></li>
+          <li><a href="/changelog/">更新记录</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

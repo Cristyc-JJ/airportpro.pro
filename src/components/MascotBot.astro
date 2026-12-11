@@ -1,0 +1,328 @@
+---
+---
+
+<aside class="ap-mascot-dock" id="ap-mascot-dock" aria-label="站内小动物机器人 Milo">
+  <div class="ap-mascot-bubble" id="ap-mascot-bubble" aria-live="polite" hidden>
+    欢迎来到 AirportPro
+  </div>
+
+  <button
+    type="button"
+    class="ap-mascot-btn"
+    id="ap-mascot-btn"
+    title="点击和小云猫 Milo 互动"
+    aria-label="小云猫机器人 Milo，点击可互动"
+  >
+    <svg class="ap-milo-svg" viewBox="0 0 96 96" width="76" height="76" fill="none" aria-hidden="true">
+      <!-- Antenna -->
+      <line x1="48" y1="20" x2="48" y2="10" stroke="#4A90E2" stroke-width="3" stroke-linecap="round" />
+      <circle cx="48" cy="8" r="4.5" fill="#FF8A65" stroke="#FFFFFF" stroke-width="1.5" />
+
+      <!-- Ears -->
+      <path class="milo-ear-l" d="M24 34L19 16L36 25Z" fill="#4A90E2" stroke="#2B6CB0" stroke-width="2" stroke-linejoin="round" />
+      <path d="M25 30L23 20L32 25Z" fill="#FFD1DC" />
+      <path class="milo-ear-r" d="M72 34L77 16L60 25Z" fill="#4A90E2" stroke="#2B6CB0" stroke-width="2" stroke-linejoin="round" />
+      <path d="M71 30L73 20L64 25Z" fill="#FFD1DC" />
+
+      <!-- Tail -->
+      <path class="milo-tail" d="M72 78C86 78 90 66 85 56" stroke="#4A90E2" stroke-width="5" stroke-linecap="round" />
+      <circle cx="85" cy="55" r="3.5" fill="#FF8A65" />
+
+      <!-- Head -->
+      <rect x="20" y="22" width="56" height="44" rx="20" fill="#FFFFFF" stroke="#4A90E2" stroke-width="2.6" />
+      <!-- Visor -->
+      <rect x="28" y="32" width="40" height="24" rx="11" fill="#21395B" />
+      <!-- Blinking Eyes -->
+      <g class="milo-eyes">
+        <path d="M36 44C38 40 43 40 45 44" stroke="#6BF0E0" stroke-width="3" stroke-linecap="round" />
+        <path d="M51 44C53 40 58 40 60 44" stroke="#6BF0E0" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <ellipse cx="34" cy="49" rx="3.2" ry="1.8" fill="#FF9EB5" opacity="0.85" />
+      <ellipse cx="62" cy="49" rx="3.2" ry="1.8" fill="#FF9EB5" opacity="0.85" />
+
+      <!-- Torso -->
+      <rect x="28" y="65" width="40" height="23" rx="12" fill="#FFFFFF" stroke="#4A90E2" stroke-width="2.4" />
+      <circle cx="48" cy="76" r="4.5" fill="#38B2AC" />
+
+      <!-- Waving Paw -->
+      <ellipse class="milo-paw" cx="23" cy="74" rx="6.5" ry="4.5" fill="#FFFFFF" stroke="#4A90E2" stroke-width="2.2" />
+      <ellipse cx="73" cy="74" rx="6.5" ry="4.5" fill="#FFFFFF" stroke="#4A90E2" stroke-width="2.2" />
+    </svg>
+  </button>
+
+  <div class="ap-mascot-controls">
+    <button type="button" class="ap-mini-ctrl" id="ap-motion-toggle" title="切换减少动效模式">动效:开</button>
+    <button type="button" class="ap-mini-ctrl" id="ap-mascot-hide" title="隐藏小云猫 Milo" aria-label="隐藏小云猫">×</button>
+  </div>
+</aside>
+
+<button type="button" class="ap-mascot-restore" id="ap-mascot-restore" hidden title="显示小云猫 Milo">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+    <path d="M5 10V5l4 3h6l4-3v5a7 7 0 0 1-14 0z" />
+  </svg>
+  <span>Milo</span>
+</button>
+
+<script>
+  const dock = document.getElementById('ap-mascot-dock');
+  const btn = document.getElementById('ap-mascot-btn');
+  const bubble = document.getElementById('ap-mascot-bubble');
+  const hideBtn = document.getElementById('ap-mascot-hide');
+  const restoreBtn = document.getElementById('ap-mascot-restore');
+  const motionBtn = document.getElementById('ap-motion-toggle');
+  const headerMotionBtn = document.getElementById('ap-header-motion-btn');
+
+  const PHRASES = [
+    '看懂机场，选对线路。',
+    '首单建议先用月付验证晚高峰。',
+    '下单前记得核对节点倍率与周期。',
+    '跨源价格差异已在档案页标注。',
+    '通用订阅支持 Clash 与小火箭。',
+  ];
+
+  let bubbleTimer: number | undefined;
+  let hopTimer: number | undefined;
+
+  const isReduced = () =>
+    document.documentElement.classList.contains('ap-reduce-motion') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const syncMotionLabels = () => {
+    const off = document.documentElement.classList.contains('ap-reduce-motion');
+    if (motionBtn) motionBtn.textContent = off ? '动效:关' : '动效:开';
+    if (headerMotionBtn) headerMotionBtn.textContent = off ? '动效已关' : '动效:开';
+  };
+
+  const toggleMotion = () => {
+    const nextOff = !document.documentElement.classList.contains('ap-reduce-motion');
+    document.documentElement.classList.toggle('ap-reduce-motion', nextOff);
+    try { localStorage.setItem('ap_reduce_motion', nextOff ? '1' : '0'); } catch {}
+    syncMotionLabels();
+  };
+
+  const setHidden = (hidden: boolean) => {
+    if (dock) dock.hidden = hidden;
+    if (restoreBtn) restoreBtn.hidden = !hidden;
+    try { localStorage.setItem('ap_mascot_hidden', hidden ? '1' : '0'); } catch {}
+  };
+
+  const showBubble = (text?: string) => {
+    if (!bubble) return;
+    bubble.textContent = text ?? PHRASES[Math.floor(Math.random() * PHRASES.length)];
+    bubble.hidden = false;
+    window.clearTimeout(bubbleTimer);
+    bubbleTimer = window.setTimeout(() => {
+      bubble.hidden = true;
+    }, 2200);
+  };
+
+  const triggerHop = (dir: 'left' | 'right' | 'up') => {
+    if (!btn || isReduced()) return;
+    btn.classList.remove('hop-left', 'hop-right', 'hop-up');
+    void btn.offsetWidth;
+    btn.classList.add(`hop-${dir}`);
+    window.clearTimeout(hopTimer);
+    hopTimer = window.setTimeout(() => {
+      btn.classList.remove('hop-left', 'hop-right', 'hop-up');
+    }, 520);
+  };
+
+  try {
+    if (localStorage.getItem('ap_mascot_hidden') === '1') setHidden(true);
+  } catch {}
+  syncMotionLabels();
+
+  btn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    triggerHop('up');
+    showBubble();
+  });
+
+  hideBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setHidden(true);
+  });
+
+  restoreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setHidden(false);
+    triggerHop('up');
+    showBubble('Milo 已重新显示');
+  });
+
+  motionBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMotion();
+  });
+
+  headerMotionBtn?.addEventListener('click', () => {
+    toggleMotion();
+  });
+
+  // Gentle click-blank-space hop feedback (never chases cursor!)
+  document.addEventListener('click', (e) => {
+    if (!dock || dock.hidden || isReduced()) return;
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    // Ignore clicks on interactive elements so reading/clicking is never disturbed
+    if (target.closest('a, button, input, select, textarea, summary, details, [role="tab"]')) return;
+    const rect = dock.getBoundingClientRect();
+    const dir = e.clientX < rect.left ? 'left' : 'right';
+    triggerHop(dir);
+  });
+</script>
+
+<style>
+  .ap-mascot-dock {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    pointer-events: none;
+  }
+
+  .ap-mascot-dock[hidden] {
+    display: none;
+  }
+
+  .ap-mascot-bubble {
+    pointer-events: auto;
+    background: #ffffff;
+    color: var(--ap-ink);
+    border: 1.5px solid #bdd5f1;
+    border-radius: 14px 14px 4px 14px;
+    padding: 0.38rem 0.72rem;
+    font-size: 0.77rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(74, 144, 226, 0.16);
+    max-width: 195px;
+    line-height: 1.4;
+  }
+
+  .ap-mascot-btn {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #cfe3fa;
+    border-radius: 22px;
+    padding: 4px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(74, 144, 226, 0.16);
+    animation: miloIdleBob 3.8s ease-in-out infinite;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ap-mascot-btn:hover {
+    border-color: var(--ap-accent);
+  }
+
+  .ap-mascot-btn.hop-left {
+    animation: miloHopLeft 0.5s cubic-bezier(0.22, 1.3, 0.36, 1) 1;
+  }
+
+  .ap-mascot-btn.hop-right {
+    animation: miloHopRight 0.5s cubic-bezier(0.22, 1.3, 0.36, 1) 1;
+  }
+
+  .ap-mascot-btn.hop-up {
+    animation: miloHopUp 0.5s cubic-bezier(0.22, 1.3, 0.36, 1) 1;
+  }
+
+  .milo-eyes {
+    transform-origin: 48px 44px;
+    animation: miloBlink 5.2s ease-in-out infinite;
+  }
+
+  .ap-mascot-controls {
+    pointer-events: auto;
+    display: flex;
+    gap: 4px;
+  }
+
+  .ap-mini-ctrl {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #d2e3f8;
+    border-radius: 999px;
+    padding: 0.14rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ap-muted);
+    cursor: pointer;
+  }
+
+  .ap-mini-ctrl:hover {
+    color: var(--ap-sky-deep);
+    border-color: var(--ap-sky);
+  }
+
+  .ap-mascot-restore[hidden] {
+    display: none;
+  }
+
+  .ap-mascot-restore {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.5px solid #c5dcf8;
+    border-radius: 999px;
+    padding: 0.34rem 0.72rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ap-sky-deep);
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.15);
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .ap-mascot-dock {
+      right: 10px;
+      bottom: 10px;
+    }
+    .ap-milo-svg {
+      width: 52px;
+      height: 52px;
+    }
+    .ap-mascot-bubble {
+      font-size: 0.72rem;
+      max-width: 160px;
+    }
+  }
+
+  @keyframes miloIdleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes miloHopUp {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-16px) scale(1.06); }
+    70% { transform: translateY(-2px) scale(0.97); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes miloHopLeft {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(-10px, -13px) rotate(-7deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+
+  @keyframes miloHopRight {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(8px, -13px) rotate(7deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+
+  @keyframes miloBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
+  }
+</style>

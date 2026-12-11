@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { CLIENTS } from '../../data/clients';
+import { SITE } from '../../data/site';
+
+const title = '机场客户端教程中心：Clash Verge Rev、Mihomo、Shadowrocket、v2rayN、sing-box｜AirportPro';
+const description =
+  '覆盖Windows、macOS、iPhone（iOS）与Android全平台的机场客户端配置教程，详解通用订阅导入、规则分流、TUN模式与常见报错排查。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '客户端教程中心', item: `${SITE.url}/clients/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/clients/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '客户端教程中心' }]} />
+      <span class="section-kicker">CLIENT SETUP &amp; SUBSCRIPTION GUIDES</span>
+      <h1>机场客户端教程中心（Windows / macOS / iOS / Android）</h1>
+      <p class="section-sub">
+        客户端软件负责解析机场订阅链接并执行国内外分流规则。本页整理当前最活跃的五大开源与主流通用客户端，帮助你安全下载并完成首次导入。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout" style="margin-bottom:1.5rem;">
+        <strong>重要概念区分：</strong>通用客户端（如 Clash Verge Rev、Shadowrocket、v2rayN、sing-box）本身<strong>不包含任何节点流量</strong>，需要向机场获取「通用订阅链接」并导入使用；请务必通过官方 GitHub Releases 或正规 App Store 下载，切勿安装来路不明的“破解版/打包版”。
+      </div>
+
+      <div class="grid grid-2">
+        {CLIENTS.map((c) => (
+          <article class="card card-hover">
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;">
+              <span class="badge badge-navy">{c.platforms}</span>
+              <span class="badge badge-neutral">内核：{c.core}</span>
+              <span class="badge badge-accent">{c.license}</span>
+            </div>
+            <h2>{c.name}</h2>
+            <p>{c.summary}</p>
+            <ul style="padding-left:1.15rem;margin-bottom:1rem;font-size:0.89rem;color:var(--ap-ink-2);">
+              {c.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            <a href={c.tutorialHref} class="btn btn-navy btn-sm">查看完整图文步骤教程 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

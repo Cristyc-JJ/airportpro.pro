@@ -1,0 +1,90 @@
+---
+interface Props {
+  mode?: 'full' | 'subtle';
+}
+
+const { mode = 'full' } = Astro.props;
+---
+
+<div class:list={['ap-ambient-layer', `ap-ambient-${mode}`]} aria-hidden="true">
+  <!-- Restrained Soft Cloud 1 -->
+  <svg class="amb-item amb-cloud-1" viewBox="0 0 120 60" width="116" height="58" fill="none">
+    <path d="M16 46C16 36 24 28 34 29C40 16 54 10 68 16C79 12 94 18 98 30C106 31 112 37 112 45C112 53 105 58 96 58H28C21 58 16 53 16 46Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#D3E5FA" stroke-width="1.5"/>
+  </svg>
+
+  <!-- Restrained Soft Cloud 2 -->
+  <svg class="amb-item amb-cloud-2" viewBox="0 0 100 52" width="96" height="50" fill="none">
+    <path d="M12 40C12 32 19 26 27 26C33 15 45 11 57 16C67 13 79 18 82 28C89 29 94 34 94 40C94 46 88 50 81 50H23C17 50 12 46 12 40Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#CBE9E4" stroke-width="1.5"/>
+  </svg>
+
+  <!-- Subtle Vector Paper Plane -->
+  <svg class="amb-item amb-plane" viewBox="0 0 42 42" width="34" height="34" fill="none">
+    <path d="M4 22L38 8L22 36L18 24L4 22Z" fill="#4A90E2" fill-opacity="0.22"/>
+    <path d="M18 24L38 8" stroke="#2B6CB0" stroke-opacity="0.3" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<style>
+  .ap-ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .ap-ambient-subtle {
+    opacity: 0.22;
+  }
+
+  .amb-item {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .amb-cloud-1 {
+    top: 98px;
+    left: 3%;
+    animation: ambFloatA 18s ease-in-out infinite;
+  }
+
+  .amb-cloud-2 {
+    top: 250px;
+    right: 4%;
+    animation: ambFloatB 22s ease-in-out infinite;
+  }
+
+  .amb-plane {
+    top: 155px;
+    right: 16%;
+    animation: ambDrift 24s ease-in-out infinite;
+  }
+
+  @media (max-width: 767px) {
+    .amb-cloud-2,
+    .amb-plane {
+      display: none;
+    }
+    .ap-ambient-layer {
+      opacity: 0.4;
+    }
+    .ap-ambient-subtle {
+      display: none;
+    }
+  }
+
+  @keyframes ambFloatA {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(12px, -8px, 0); }
+  }
+
+  @keyframes ambFloatB {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-10px, 8px, 0); }
+  }
+
+  @keyframes ambDrift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+    50% { transform: translate3d(-18px, -10px, 0) rotate(3deg); }
+  }
+</style>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" role="img" aria-label="AirportPro 原创机场航线地图与节点网络拓扑图">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#223044" stroke-width="0.75"/>
+    </pattern>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111924"/>
+      <stop offset="100%" stop-color="#0D2640"/>
+    </linearGradient>
+    <linearGradient id="orangeArc" x1="120" y1="260" x2="540" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8591C"/>
+      <stop offset="100%" stop-color="#FF9760"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="440" rx="18" fill="url(#bgGrad)"/>
+  <rect width="640" height="440" rx="18" fill="url(#grid)" opacity="0.65"/>
+  <rect x="1" y="1" width="638" height="438" rx="17" stroke="#28435F" stroke-width="1.2"/>
+
+  <!-- Top Telemetry Header -->
+  <rect x="20" y="18" width="600" height="36" rx="8" fill="#162231" stroke="#263B54"/>
+  <circle cx="38" cy="36" r="4.5" fill="#E8591C"/>
+  <text x="52" y="40" fill="#FBF9F5" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="11.5" font-weight="700">AIRPORTPRO ROUTE DESK // 2026–2027 TOPOLOGY</text>
+  <text x="488" y="40" fill="#8FA8C2" font-family="ui-monospace, monospace" font-size="11">IPLC · IEPL · BGP</text>
+
+  <!-- Stylized Radar Rings -->
+  <circle cx="136" cy="246" r="68" stroke="#1E466C" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="136" cy="246" r="126" stroke="#1A3A59" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="298" cy="236" r="88" stroke="#E8591C" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Route Arcs: Domestic Entry to Overseas Hubs -->
+  <!-- IPLC / IEPL Primary Orange Paths -->
+  <path d="M136 246 Q216 200 298 236" stroke="url(#orangeArc)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M136 246 Q240 140 370 162" stroke="url(#orangeArc)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M298 236 Q380 288 422 316" stroke="#E8591C" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M298 236 Q388 186 456 144" stroke="#E8591C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+
+  <!-- BGP / Multi-hop Blue Paths -->
+  <path d="M136 246 Q216 292 298 236" stroke="#4FA3E3" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <path d="M370 162 Q462 126 552 124" stroke="#4FA3E3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M456 144 Q514 134 552 124" stroke="#4FA3E3" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <path d="M422 316 Q504 288 552 248" stroke="#4FA3E3" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+  <!-- Node: Domestic Entry -->
+  <g transform="translate(136 246)">
+    <circle r="11" fill="#0F3D66" stroke="#FBF9F5" stroke-width="2.2"/>
+    <circle r="4" fill="#E8591C"/>
+    <rect x="-56" y="18" width="112" height="36" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="34" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">境内入口集群</text>
+    <text x="0" y="48" text-anchor="middle" fill="#8FA8C2" font-family="ui-monospace, monospace" font-size="9.5">SZ / SH / BGP IN</text>
+  </g>
+
+  <!-- Node: Hong Kong HKG -->
+  <g transform="translate(298 236)">
+    <circle r="13" fill="#E8591C" fill-opacity="0.24"/>
+    <circle r="7.5" fill="#E8591C" stroke="#FBF9F5" stroke-width="2"/>
+    <rect x="-46" y="-48" width="92" height="34" rx="6" fill="#19283A" stroke="#E8591C"/>
+    <text x="0" y="-33" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">HKG 香港枢纽</text>
+    <text x="0" y="-20" text-anchor="middle" fill="#FFB188" font-family="ui-monospace, monospace" font-size="9.5">IPLC / IEPL</text>
+  </g>
+
+  <!-- Node: Taiwan TPE -->
+  <g transform="translate(370 162)">
+    <circle r="6" fill="#FBF9F5" stroke="#E8591C" stroke-width="2"/>
+    <rect x="-42" y="-42" width="84" height="30" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="-23" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="600">TPE 台湾节点</text>
+  </g>
+
+  <!-- Node: Japan NRT -->
+  <g transform="translate(456 144)">
+    <circle r="6.5" fill="#E8591C" stroke="#FBF9F5" stroke-width="1.8"/>
+    <rect x="-44" y="-42" width="88" height="30" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="-23" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="600">NRT 日本东京</text>
+  </g>
+
+  <!-- Node: Singapore SIN -->
+  <g transform="translate(422 316)">
+    <circle r="6.5" fill="#E8591C" stroke="#FBF9F5" stroke-width="1.8"/>
+    <rect x="-46" y="14" width="92" height="30" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="33" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="600">SIN 新加坡</text>
+  </g>
+
+  <!-- Node: US LAX -->
+  <g transform="translate(552 124)">
+    <circle r="6.5" fill="#4FA3E3" stroke="#FBF9F5" stroke-width="1.8"/>
+    <rect x="-46" y="14" width="92" height="30" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="33" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="600">LAX 美国西岸</text>
+  </g>
+
+  <!-- Node: EU FRA -->
+  <g transform="translate(552 248)">
+    <circle r="5.5" fill="#4FA3E3" stroke="#FBF9F5" stroke-width="1.8"/>
+    <rect x="-44" y="14" width="88" height="30" rx="6" fill="#162333" stroke="#2D4A68"/>
+    <text x="0" y="33" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11" font-weight="600">FRA 欧洲节点</text>
+  </g>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="20" y="378" width="600" height="44" rx="8" fill="#14202E" stroke="#263B54"/>
+  <line x1="36" y1="400" x2="62" y2="400" stroke="#E8591C" stroke-width="3" stroke-linecap="round"/>
+  <text x="70" y="404" fill="#E3EAF2" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11.5">IPLC / IEPL 跨境专线通道</text>
+  <line x1="234" y1="400" x2="260" y2="400" stroke="#4FA3E3" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="268" y="404" fill="#E3EAF2" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="11.5">BGP 多线中转与落地互联</text>
+  <text x="450" y="404" fill="#8FA8C2" font-family="ui-monospace, monospace" font-size="10.5">29 BRANDS · ARCHIVE</text>
+</svg>

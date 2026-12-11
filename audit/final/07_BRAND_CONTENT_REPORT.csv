@@ -1,0 +1,13 @@
+﻿序号,品牌名,英文名,Slug,唯一主推,Logo本地化,CTA状态,协议头,套餐数,冲突数
+1,"边缘节点","EdgeNova","edgenova",PRIMARY_ONLY,VERIFIED,ENABLED,HTTPS,12,2
+2,"极连云","JiLianYun","jilianyun",STANDARD,VERIFIED,ENABLED,HTTPS,9,1
+3,"光年梯","Lightyear","lightyear",STANDARD,VERIFIED,ENABLED,HTTPS,9,2
+4,"速界","SpeedWorld","speedworld",STANDARD,VERIFIED,ENABLED,HTTPS,8,2
+5,"快狸","KuaiLi","kuaili",STANDARD,VERIFIED,ENABLED,HTTPS,7,1
+6,"可信云","Kosing Cloud","kosing",STANDARD,VERIFIED,ENABLED,HTTPS,7,0
+7,"云界线","YunJieXian","yunjiexian",STANDARD,VERIFIED,DISABLED,HTTPS,1,0
+8,"大佬云","DaLaoYun","dalaoyun",STANDARD,VERIFIED,ENABLED,HTTPS,7,2
+9,"环球梯","HuanQiuTi","huanqiuti",STANDARD,VERIFIED,ENABLED,HTTPS,1,0
+10,"闪电鼠","ShanDianShu","shandianshu",STANDARD,VERIFIED,ENABLED,HTTPS,1,0
+11,"榴莲云","LiuLianYun","liulianyun",STANDARD,VERIFIED,ENABLED,HTTP,1,0
+12,"神行加速","ShenXing","shenxing",STANDARD,VERIFIED,ENABLED,HTTPS,1,0

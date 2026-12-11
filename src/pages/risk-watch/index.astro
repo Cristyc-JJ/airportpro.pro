@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { SITE, STATUS_META, type EvidenceStatus } from '../../data/site';
+
+const title = '机场风险观察中心：服务状态核验、失联判断与故障排障｜AirportPro 机场Pro';
+const description =
+  'AirportPro 机场风险观察中心建立六级状态核验口径，帮助用户区分普通网络故障与机场停运跑路，提供节点超时、订阅失效排查流程与止损迁移策略。';
+
+const statusKeys: EvidenceStatus[] = ['verified', 'tested', 'pending_evidence', 'risk_watch', 'historical', 'paused'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场风险观察', item: `${SITE.url}/risk-watch/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/risk-watch/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场风险观察' }]} />
+      <span class="section-kicker">RISK WATCH &amp; STATUS VERIFICATION</span>
+      <h1>机场风险观察：服务状态核验与故障分流中心</h1>
+      <p class="section-sub">
+        严守两条底线：不把「资料待补」直接定性为风险，也不把「官网还能打开」误判为节点正常。所有风险状态均需可复核的多源证据支撑。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>连接异常时：先用 5 步区分「本地故障」与「服务端异常」</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="mono" style="color:var(--ap-accent);font-weight:800;">STEP 01</span>
+          <h3>核对套餐有效期与剩余流量</h3>
+          <p style="margin:0;font-size:0.88rem;">大量所谓“节点全挂”实际源于流量用尽、月付到期或误选高倍率节点提前耗尽配额。</p>
+        </div>
+        <div class="card">
+          <span class="mono" style="color:var(--ap-accent);font-weight:800;">STEP 02</span>
+          <h3>同步本地系统时间</h3>
+          <p style="margin:0;font-size:0.88rem;">TLS / VMess / Trojan 对系统时间戳高度敏感，时间误差超过 90 秒会导致全线握手失败。</p>
+        </div>
+        <div class="card">
+          <span class="mono" style="color:var(--ap-accent);font-weight:800;">STEP 03</span>
+          <h3>切换网络环境排除宽带污染</h3>
+          <p style="margin:0;font-size:0.88rem;">使用手机 4G/5G 热点与家庭宽带交叉测试，若仅单一网络不通，多为局部 DNS 或运营商路由波动。</p>
+        </div>
+        <div class="card">
+          <span class="mono" style="color:var(--ap-accent);font-weight:800;">STEP 04</span>
+          <h3>刷新订阅获取新入口</h3>
+          <p style="margin:0;font-size:0.88rem;">服务商更换入口域名或端口后旧节点会超时，需在客户端更新订阅或登录面板复制最新备用订阅。</p>
+        </div>
+        <div class="card">
+          <span class="mono" style="color:var(--ap-accent);font-weight:800;">STEP 05</span>
+          <h3>交叉核验公告与工单</h3>
+          <p style="margin:0;font-size:0.88rem;">观察全节点是否连续 72 小时以上断联、官方公告频道是否停更或解散、工单是否长期无回应。</p>
+        </div>
+        <div class="card">
+          <span class="mono" style="color:var(--ap-navy);font-weight:800;">BACKUP</span>
+          <h3>启用备用不限时流量包</h3>
+          <p style="margin:0;font-size:0.88rem;">日常配置“主力月付 + 异构上游不限时备用包”，发生长时间维护时 10 秒切走，避免停工。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>当前 12 家收录品牌的风险观察态势</h2>
+      <div class="callout" style="margin-bottom:1.25rem;">
+        <strong>当前公开核验说明（{SITE.updatedAt}）：</strong>本轮 12 家收录品牌中，边缘节点已完成多源资料核验，其余 11 家标注为「证据待补」；其中云界线候选注册入口实测跳转落地页存在接口 404，已按规范暂不开放直接注册 CTA；榴莲云原始入口保留 HTTP 协议并已作安全提醒。如发现任何品牌出现长期失联或异常，请通过 <a href="/corrections/">内容纠错通道</a> 提交证据。
+      </div>
+      <div class="grid grid-3">
+        {statusKeys.map((k) => (
+          <div class="card">
+            <StatusBadge status={k} showTitle={false} />
+            <p style="margin-top:0.6rem;margin-bottom:0;font-size:0.86rem;">{STATUS_META[k].shortDesc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>风险与排障深度专题文章</h2>
+      <div class="grid grid-3">
+        <a href="/articles/airport-pre-purchase-checklist/" class="card card-hover"><h3>机场购买前核对清单</h3><p>下单前必查的四项计费与条款细节。</p></a>
+        <a href="/articles/airport-node-connection-failed-troubleshooting/" class="card card-hover"><h3>机场节点连接失败怎么办</h3><p>全平台系统化排查步骤。</p></a>
+        <a href="/articles/airport-peak-hour-slow-speed-fixes/" class="card card-hover"><h3>机场晚高峰速度慢怎么办</h3><p>区分本地瓶颈与跨境出口拥堵。</p></a>
+        <a href="/articles/how-to-verify-airport-service-status/" class="card card-hover"><h3>如何判断机场服务是否正常</h3><p>识破“官网能打开但节点全挂”陷阱。</p></a>
+        <a href="/articles/airport-subscription-link-expired-fixes/" class="card card-hover"><h3>机场订阅链接失效怎么办</h3><p>超时、403、502 与域名失效恢复方法。</p></a>
+        <a href="/articles/airport-risk-watch-and-verification-methodology/" class="card card-hover"><h3>机场风险观察与状态核验方法</h3><p>AirportPro 六级状态判定标准详解。</p></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

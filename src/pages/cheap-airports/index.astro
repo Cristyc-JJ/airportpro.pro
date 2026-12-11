@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { getBrandsByCategory } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const brands = getBrandsByCategory('cheap');
+const title = '便宜机场推荐（2026–2027）：低门槛月付、轻量年付与一次性备用包｜AirportPro';
+const description =
+  '整理低门槛月付（¥15及以下起）、百元内轻量年付与低价一次性流量包品牌档案，提示低价机场的晚高峰局限与合理使用方式。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '便宜机场推荐', item: `${SITE.url}/cheap-airports/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/cheap-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '便宜机场推荐' }]} />
+      <span class="section-kicker">BUDGET &amp; ENTRY-LEVEL</span>
+      <h1>便宜机场推荐：低门槛月付、轻量年付与备用流量包</h1>
+      <p class="section-sub">
+        收录 {brands.length} 家提供低门槛月付或百元内年付套餐的品牌。低价机场最适合作为学生党入门、轻量资料查阅或主力之外的第二备用，建议理性看待晚高峰速率预期。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RankingTable brands={brands} tableId="cheap-table" />
+    </div>
+  </section>
+</BaseLayout>

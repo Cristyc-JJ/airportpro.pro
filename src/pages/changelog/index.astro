@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { TOTAL_BRANDS, TOTAL_PLANS } from '../../data/brands';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="全站更新记录与资料日志｜AirportPro 机场Pro" description="查看 AirportPro 机场Pro 品牌数据库快照、专题页建设与文章更新历史。" canonicalPath="/changelog/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '更新记录' }]} />
+      <h1>全站更新记录（Changelog）</h1>
+      <p class="section-sub">透明记录每次数据库导入、规则修订与状态变更。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px;display:grid;gap:1rem;">
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="badge badge-accent">V1.0 正式上线基线</span>
+          <span class="mono" style="font-size:0.8rem;color:var(--ap-muted);">{SITE.updatedAt}</span>
+        </div>
+        <h3>AirportPro（airportpro.pro）V1.0 全站架构与数据库建成</h3>
+        <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;">
+          <li>完成 AirportPro Professional Review Desk 视觉系统与 7 项原创 SVG 资产。</li>
+          <li>正式导入 {TOTAL_BRANDS} 家机场品牌档案与 {TOTAL_PLANS} 条原始套餐计费记录（快照基准日期：{SITE.snapshotDate}）。</li>
+          <li>上线 2026–2027 年度排行榜、套餐价格中心、线路图鉴、风险观察、客户端中心、30 篇原创专题文章与 43 问 FAQ 知识中心。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <span class="badge badge-navy">原始品牌快照</span>
+          <span class="mono" style="font-size:0.8rem;color:var(--ap-muted);">{SITE.snapshotDate}</span>
+        </div>
+        <h3>完成 12 家机场品牌档案 V2.0 交叉核验与独立详情页建设</h3>
+        <p style="margin:0;font-size:0.9rem;">导入全部 12 家品牌真实本地 WebP Logo，确立边缘节点（EdgeNova）为全站唯一重点推荐品牌，建立字段级跨源冲突记录表，完成云界线候选入口实测并按规范暂未开放其 CTA。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

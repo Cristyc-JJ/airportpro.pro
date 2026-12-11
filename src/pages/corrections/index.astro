@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="内容纠错与资料更新反馈｜AirportPro 机场Pro" description="提交机场套餐调价、官网更换、优惠码失效或服务异常证据，帮助 AirportPro 保持数据库准确。" canonicalPath="/corrections/">
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '内容纠错' }]} />
+      <h1>内容纠错与资料更新反馈</h1>
+      <p class="section-sub">发现价格变动、套餐下架、官网域名变更或服务异常？欢迎提交可核验信息。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:820px;">
+      <h2>提交纠错时请附带以下要素</h2>
+      <ol>
+        <li><strong>涉及页面或品牌名称</strong>（例如：<code>/brands/edgenova/</code>）。</li>
+        <li><strong>变更类型</strong>：套餐价格调整 / 流量或倍率修改 / 官网入口更新 / 服务失联或异常观察。</li>
+        <li><strong>核验时间与依据</strong>：请注明观察日期（精确到日）及官方公告截图或结算页截图说明。</li>
+      </ol>
+      <div class="callout">
+        <strong>编辑部受理邮箱：</strong><code>{SITE.email}</code>（核实后将在 <a href="/changelog/">更新记录</a> 中公示修改日期与涉及条目）。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

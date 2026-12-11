@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { LINE_TYPES, REGION_NOTES } from '../../data/lines';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const dedicatedBrands = BRANDS.filter((b) => b.lineTypes.includes('IPLC') || b.lineTypes.includes('IEPL'));
+const title = '机场线路图鉴：IPLC、IEPL、BGP中转、CN2 GIA与直连全解析｜AirportPro 机场Pro';
+const description =
+  '系统解析IPLC专线、IEPL以太网专线、BGP多线中转、隧道中转与公网直连的技术原理、晚高峰稳定性、成本差异及香港/台湾/日本/新加坡/美国节点选择指南。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场线路图鉴', item: `${SITE.url}/airport-lines/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/airport-lines/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场线路图鉴' }]} />
+      <span class="section-kicker">ROUTING &amp; NODE ARCHITECTURE</span>
+      <h1>机场线路图鉴：IPLC、IEPL、BGP 中转与直连技术解析</h1>
+      <p class="section-sub">
+        真正决定晚高峰流畅度的不是宣传页上的“高速”形容词，而是境内入口类型、跨境传输介质与落地节点负载。本页用可视化路径图与结构化参数帮你看懂主流机场线路。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <img
+        src="/images/brand/line-architecture.svg"
+        alt="机场主流线路架构对比图：IPLC、IEPL、BGP中转与公网直连"
+        width="920"
+        height="380"
+        style="width:100%;border-radius:12px;margin-bottom:2rem;"
+      />
+
+      <div class="grid grid-2">
+        {LINE_TYPES.map((lt) => (
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
+              <span class="badge badge-navy">{lt.tier}</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ap-muted);">成本：{lt.costLevel}</span>
+            </div>
+            <h2>{lt.name}</h2>
+            <p class="mono" style="font-size:0.78rem;color:var(--ap-muted);margin-top:-0.35rem;">{lt.enLabel}</p>
+            <p>{lt.summary}</p>
+            <p><strong>传输机制：</strong>{lt.howItWorks}</p>
+            <p><strong>晚高峰表现：</strong>{lt.peakStability}</p>
+            <p><strong>适合人群：</strong>{lt.bestFor}</p>
+            <a href={lt.relatedArticle} class="btn btn-outline btn-sm">阅读专题长文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>五大常用节点地区选购参考</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>节点地区</th>
+              <th>物理延迟参考</th>
+              <th>典型用途与避坑提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            {REGION_NOTES.map((r) => (
+              <tr>
+                <td><strong>{r.region}</strong></td>
+                <td>{r.latencyRef}</td>
+                <td>{r.useCase}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>资料标注含 IPLC / IEPL 专线的收录品牌（{dedicatedBrands.length} 家）</h2>
+      <p class="section-sub" style="margin-bottom:1.25rem;">以下依据品牌原始公开档案筛选，部分品牌仅在特定套餐或特定节点组启用专线，请进入详情页核对具体套餐说明。</p>
+      <div class="grid grid-4">
+        {dedicatedBrands.map((b) => (
+          <a href={`/brands/${b.id}/`} class="card card-hover">
+            <span class="badge badge-navy">{b.lineTypes.filter((x) => x === 'IPLC' || x === 'IEPL').join(' / ')}</span>
+            <h3 style="margin-top:0.5rem;">{b.name}</h3>
+            <p style="font-size:0.83rem;color:var(--ap-muted);margin:0;">{b.planCount} 款套餐 · 查看独立档案 →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

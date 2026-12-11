@@ -1,0 +1,804 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import BrandCard from '../components/BrandCard.astro';
+import RankingShowcase from '../components/RankingShowcase.astro';
+import PricingCenterWidget from '../components/PricingCenterWidget.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import {
+  BRANDS,
+  DEDICATED_LINE_COUNT,
+  ONETIME_BRAND_COUNT,
+  OTHER_BRANDS,
+  PRIMARY_BRAND,
+  TOTAL_BRANDS,
+  TOTAL_PLANS,
+  formatPrice,
+} from '../data/brands';
+import { FAQ_ITEMS } from '../data/faq';
+import { SITE } from '../data/site';
+
+let latestArticles: Awaited<ReturnType<typeof getCollection<'articles'>>> = [];
+try {
+  latestArticles = (await getCollection('articles'))
+    .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate))
+    .slice(0, 6);
+} catch {
+  latestArticles = [];
+}
+
+const leadArticle = latestArticles[0];
+const subArticles = latestArticles.slice(1, 5);
+
+const homeFaqs = FAQ_ITEMS.filter((f) =>
+  [
+    'how-to-choose-2027',
+    'criteria-good-airport',
+    'monthly-vs-annual',
+    'iplc-vs-iepl',
+    'how-multiplier-works',
+    'universal-sub-vs-app',
+  ].includes(f.id)
+);
+
+const quickNavTiles: { icon: IconName; title: string; sub: string; href: string; tone: string }[] = [
+  { icon: 'plane', title: '机场推荐', sub: '年度总榜', href: '/airport-ranking-2026-2027/', tone: 'sky' },
+  { icon: 'route', title: '梯子推荐', sub: '选购决策', href: '/tizi-recommend/', tone: 'mint' },
+  { icon: 'shield', title: 'VPN推荐', sub: '区别边界', href: '/vpn-airports/', tone: 'lav' },
+  { icon: 'bolt', title: '稳定机场', sub: '专线冗余', href: '/stable-airports/', tone: 'peach' },
+  { icon: 'cat', title: 'Clash机场', sub: '通用订阅', href: '/clash-airports/', tone: 'sky' },
+  { icon: 'clipboard', title: '机场测评', sub: '五维核验', href: '/reviews/', tone: 'mint' },
+  { icon: 'map', title: '节点线路', sub: 'IPLC/IEPL', href: '/airport-lines/', tone: 'lav' },
+  { icon: 'book', title: '新手教程', sub: '全端上手', href: '/clients/', tone: 'peach' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.brandFull,
+    url: SITE.url,
+    logo: new URL(SITE.logoMark, SITE.url).href,
+    description: SITE.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.brandFull,
+    url: SITE.url,
+    inLanguage: 'zh-CN',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.url}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: SITE.homeTitle,
+    url: SITE.url,
+    description: SITE.description,
+    dateModified: SITE.updatedAt,
+  },
+];
+---
+
+<BaseLayout title={SITE.homeTitle} description={SITE.description} canonicalPath="/" jsonLd={jsonLd}>
+  <!-- 1. Hero 首屏（半动漫小云猫插画 + 柔和科技感） -->
+  <section class="ap-hero">
+    <div class="container ap-hero-grid">
+      <div class="ap-hero-copy">
+        <span class="ap-hero-sticker mono">AIRPORTPRO · 2026–2027 评测台</span>
+        <h1>{SITE.homeH1}</h1>
+        <p class="ap-hero-slogan">{SITE.slogan} <span>{SITE.subSlogan}</span></p>
+        <p class="ap-hero-sub">{SITE.homeSubtitle}</p>
+
+        <div class="ap-hero-cta">
+          <a href="/airport-ranking-2026-2027/" class="btn btn-primary">查看 2026–2027 机场推荐</a>
+          <a href="/brands/" class="btn btn-navy">浏览 12 家品牌库</a>
+          <a href="/airport-pricing/" class="btn btn-outline">套餐价格对比</a>
+        </div>
+
+        <div class="ap-hero-stats">
+          <div class="stat-bubble">
+            <strong class="num">{TOTAL_BRANDS}</strong>
+            <span>收录品牌</span>
+          </div>
+          <div class="stat-bubble">
+            <strong class="num">{TOTAL_PLANS}</strong>
+            <span>核验套餐</span>
+          </div>
+          <div class="stat-bubble">
+            <strong class="num">{ONETIME_BRAND_COUNT}</strong>
+            <span>不限时包</span>
+          </div>
+          <div class="stat-bubble">
+            <strong class="num">{DEDICATED_LINE_COUNT}</strong>
+            <span>专线标注</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap-hero-visual">
+        <img
+          src="/images/anime/hero-milo-desk.svg"
+          alt="AirportPro 原创半动漫小云猫机器人 Milo 在云端控制台查看 IPLC/IEPL/BGP 航线图"
+          width="620"
+          height="460"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 可爱圆角图标快捷入口区 -->
+  <section class="section ap-quick-sec">
+    <div class="container">
+      <div class="ap-quick-grid">
+        {quickNavTiles.map((tile) => (
+          <a href={tile.href} class:list={['ap-quick-tile', `tone-${tile.tone}`]}>
+            <span class="qt-icon" aria-hidden="true"><Icon name={tile.icon} size={20} /></span>
+            <span class="qt-text">
+              <strong>{tile.title}</strong>
+              <small>{tile.sub}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 唯一重点推荐区（杂志式左图右文横幅大卡：边缘节点 EdgeNova） -->
+  <section class="section">
+    <div class="container">
+      <div class="ap-featured-mag">
+        <div class="fm-left">
+          <span class="badge badge-accent" style="margin-bottom:0.75rem;">全站唯一重点推荐品牌</span>
+          <div class="fm-brand-row">
+            <BrandLogo
+              src={PRIMARY_BRAND.logo}
+              code={PRIMARY_BRAND.code}
+              name={PRIMARY_BRAND.name}
+              accent={PRIMARY_BRAND.accent}
+              size="lg"
+            />
+            <div>
+              <h2>AirportPro重点推荐：边缘节点 EdgeNova</h2>
+              <p class="fm-pos">{PRIMARY_BRAND.positioning}</p>
+            </div>
+          </div>
+
+          <p class="fm-summary">{PRIMARY_BRAND.summary}</p>
+
+          <div class="fm-tags">
+            <span class="badge badge-navy">全线 IPLC 专线</span>
+            <span class="badge badge-mint">1× 标准倍率</span>
+            <span class="badge badge-lav">通用订阅全端兼容</span>
+            <span class="badge status-verified">资料已核实</span>
+          </div>
+
+          <div class="fm-cta">
+            <a href={PRIMARY_BRAND.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往边缘节点官方注册 ↗
+            </a>
+            <a href={`/brands/${PRIMARY_BRAND.id}/`} class="btn btn-navy">查看完整深度档案</a>
+          </div>
+        </div>
+
+        <div class="fm-right">
+          <div class="fm-spec-card">
+            <span class="fm-k">已核实线路与节点</span>
+            <strong>全线 IPLC · 覆盖港/台/日/新/美/韩/马</strong>
+            <small>参考资料标注 200+ 节点，以面板实时列表为准</small>
+          </div>
+          <div class="fm-spec-card">
+            <span class="fm-k">已核实多周期套餐</span>
+            <strong class="num">月付 {formatPrice(PRIMARY_BRAND.minMonthlyPrice)} 起 · 标准 ¥22/120GB</strong>
+            <small>覆盖月付 / 季付 / 半年付 / 年付及永久不限时包</small>
+          </div>
+          <div class="fm-spec-card">
+            <span class="fm-k">客户端兼容</span>
+            <strong>Clash Verge Rev · Mihomo · Shadowrocket</strong>
+            <small>同时支持 v2rayN 与 sing-box，跨平台即导即用</small>
+          </div>
+          <div class="fm-spec-card fm-spec-warn">
+            <span class="fm-k">选购核对提醒</span>
+            <strong>跨源价差已透明公示</strong>
+            <small>限时年付（¥98 vs ¥89）与不限时包请以官方结算页为准</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 全新排行榜总览区（竖向圆章目录榜单卡 + 标签矩阵，告别旧三列卡） -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">MAGAZINE DIRECTORY RANKING</span>
+          <h2>2026–2027 机场品牌竖向目录总览（12 家）</h2>
+          <p class="section-sub">全新杂志目录式竖向卡片展示，支持按 IPLC、IEPL、一次性不限时包与低门槛月付快速过滤。</p>
+        </div>
+        <a href="/airport-ranking-2026-2027/" class="btn btn-outline btn-sm">进入完整对比表格 →</a>
+      </div>
+
+      <RankingShowcase brands={BRANDS} />
+    </div>
+  </section>
+
+  <!-- 5. 品牌档案卡区（其余 11 家平等展示） -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">BRAND ARCHIVE CARDS</span>
+          <h2>品牌数据库档案卡（其余 11 家收录品牌）</h2>
+          <p class="section-sub">
+            按收录顺序展示（#02 极连云 → #12 神行加速），不设次推标签、不以顺序冒充性能排名；每张卡均带真实品牌 Logo 与多维标签。
+          </p>
+        </div>
+        <a href="/brands/" class="btn btn-navy btn-sm">打开 9 维筛选数据库 →</a>
+      </div>
+
+      <div class="grid grid-2">
+        {OTHER_BRANDS.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 套餐价格中心 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PRICING &amp; CYCLE DESK</span>
+          <h2>机场套餐价格中心（月付 / 年付 / 季付 / 不限时）</h2>
+          <p class="section-sub">严格分开展示实际支付金额与折算月均价，帮你一眼看懂计费周期与流量规则。</p>
+        </div>
+        <a href="/airport-pricing/" class="btn btn-outline btn-sm">进入完整套餐中心 →</a>
+      </div>
+
+      <PricingCenterWidget limit={12} />
+    </div>
+  </section>
+
+  <!-- 7. 知识导航面板区（线路 + 客户端 + VPN/梯子，含半动漫插画） -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">KNOWLEDGE NAVIGATION PANEL</span>
+          <h2>线路图鉴、客户端教程与 VPN 知识导航面板</h2>
+          <p class="section-sub">看懂线路原理、选对开源客户端、厘清 VPN 与机场边界，新手也能轻松避坑。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2 ap-know-bento">
+        <article class="card card-hover ap-know-card tone-sky-card">
+          <img
+            src="/images/anime/illust-radar-fox.svg"
+            alt="半动漫线路图鉴插画：IPLC、IEPL 与 BGP 中转"
+            width="360"
+            height="220"
+            loading="lazy"
+            class="know-illust"
+          />
+          <div class="know-body">
+            <span class="badge badge-navy">线路与节点知识</span>
+            <h3>IPLC / IEPL / BGP / 中转 / 直连全图鉴</h3>
+            <p>用清晰路径图拆解跨境传输架构，附香港、台湾、日本、新加坡、美国五大地区选型参考。</p>
+            <div class="know-links">
+              <a href="/airport-lines/" class="btn btn-navy btn-sm">进入线路图鉴</a>
+              <a href="/articles/iplc-vs-iepl-differences/" class="btn btn-outline btn-sm">IPLC vs IEPL</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-hover ap-know-card tone-mint-card">
+          <img
+            src="/images/anime/illust-clients-desk.svg"
+            alt="半动漫客户端教程插画：Clash、Shadowrocket 与 sing-box"
+            width="360"
+            height="220"
+            loading="lazy"
+            class="know-illust"
+          />
+          <div class="know-body">
+            <span class="badge badge-mint">全平台客户端教程</span>
+            <h3>Clash Verge Rev · 小火箭 · Mihomo · sing-box</h3>
+            <p>从官方安全下载、通用订阅导入、规则分流到 TUN 模式与断联排错，手把手带你配好。</p>
+            <div class="know-links">
+              <a href="/clients/" class="btn btn-navy btn-sm">进入客户端中心</a>
+              <a href="/articles/clash-verge-rev-subscription-tutorial/" class="btn btn-outline btn-sm">Clash 教程</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-hover ap-know-mini">
+          <span class="badge badge-lav">独立专题 · 不混排</span>
+          <h3><Icon name="shield" size={18} /> VPN 与梯子选购边界</h3>
+          <p>商业 VPN 强于全局隐私 App，机场强于精细国内外分流与现代协议，按需选择不踩坑。</p>
+          <div class="know-links">
+            <a href="/vpn-airports/" class="btn btn-outline btn-sm">VPN 机场专题</a>
+            <a href="/tizi-recommend/" class="btn btn-outline btn-sm">2027 梯子指南</a>
+          </div>
+        </article>
+
+        <article class="card card-hover ap-know-mini">
+          <span class="badge badge-accent">风险排障与选购研究</span>
+          <h3><Icon name="wrench" size={18} /> 故障排查中心 · 选购研究 · 资料核验</h3>
+          <p>按 5 步定位连接失败/订阅失效/流量异常，公开四级数据源与跨源冲突处理规则。</p>
+          <div class="know-links">
+            <a href="/troubleshooting/" class="btn btn-outline btn-sm">使用问题中心</a>
+            <a href="/airport-buying-guide/" class="btn btn-outline btn-sm">选购研究中心</a>
+            <a href="/data-methodology/" class="btn btn-outline btn-sm">资料核验中心</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 全新 FAQ 气泡问答区 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="ap-faq-layout">
+        <div class="ap-faq-intro card">
+          <img
+            src="/images/anime/illust-faq-bubble.svg"
+            alt="小云猫机器人 Milo FAQ 提问气泡插画"
+            width="280"
+            height="200"
+            loading="lazy"
+            style="width:100%;border-radius:16px;margin-bottom:1rem;"
+          />
+          <span class="badge badge-lav" style="margin-bottom:0.5rem;">43 问知识库</span>
+          <h2>选机场常见疑问？让 Milo 陪你理清</h2>
+          <p style="font-size:0.89rem;color:var(--ap-muted);">
+            覆盖基础概念、月付 vs 年付、流量倍率、线路原理、iOS/Windows 客户端与风险排查。
+          </p>
+          <a href="/faq/" class="btn btn-navy btn-sm" style="width:100%;">查看全部 {FAQ_ITEMS.length} 问 →</a>
+        </div>
+
+        <div class="ap-faq-cards">
+          {homeFaqs.map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <div class="faq-body">
+                <p style="margin-bottom:0.45rem;">{item.answer}</p>
+                {item.relatedHref && (
+                  <a href={item.relatedHref} style="font-size:0.84rem;font-weight:700;color:var(--ap-accent-dark);">
+                    延伸阅读 →
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 杂志式最新文章区 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">MAGAZINE EDITORIAL · 36 ARTICLES</span>
+          <h2>最新原创评测与选购长文</h2>
+          <p class="section-sub">每篇解决一个独立真实搜索意图，正文排版舒朗好读。</p>
+        </div>
+        <a href="/articles/" class="btn btn-outline btn-sm">浏览全部 36 篇文章 →</a>
+      </div>
+
+      <div class="ap-mag-articles">
+        {leadArticle && (
+          <a href={`/articles/${leadArticle.data.slug}/`} class="card card-hover ap-lead-article">
+            <div class="mag-meta">
+              <span class="badge badge-accent">精选支柱长文 · {leadArticle.data.category}</span>
+              <span class="mono">{leadArticle.data.updatedDate} · {leadArticle.data.readingMinutes} 分钟</span>
+            </div>
+            <h3>{leadArticle.data.title}</h3>
+            <p>{leadArticle.data.description}</p>
+            <span class="mag-read">阅读完整指南 →</span>
+          </a>
+        )}
+
+        <div class="grid grid-2">
+          {subArticles.map((art) => (
+            <a href={`/articles/${art.data.slug}/`} class="card card-hover ap-sub-article">
+              <div class="mag-meta">
+                <span class="badge badge-navy">{art.data.category}</span>
+                <span class="mono">{art.data.readingMinutes} 分钟</span>
+              </div>
+              <h3>{art.data.title}</h3>
+              <p>{art.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ap-hero {
+    background: linear-gradient(135deg, #eaf4ff 0%, #fcfbf8 54%, #ebfaf7 100%);
+    border-bottom: 1.5px solid var(--ap-border);
+    padding-block: 2.5rem 2.8rem;
+  }
+
+  .ap-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .ap-hero-grid {
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .ap-hero-sticker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ap-sky-deep);
+    background: #ffffff;
+    border: 1.5px solid #c5dff9;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
+    margin-bottom: 0.95rem;
+  }
+
+  .ap-hero-slogan {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ap-sky-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .ap-hero-slogan span {
+    font-weight: 500;
+    color: var(--ap-muted);
+    margin-left: 0.35rem;
+  }
+
+  .ap-hero-sub {
+    font-size: 0.97rem;
+    color: var(--ap-ink-2);
+    max-width: 58ch;
+    margin-bottom: 1.35rem;
+  }
+
+  .ap-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.55rem;
+  }
+
+  .ap-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 560px) {
+    .ap-hero-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .stat-bubble {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #d5e6fa;
+    border-radius: 16px;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .stat-bubble strong {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--ap-sky-deep);
+    line-height: 1.15;
+  }
+
+  .stat-bubble span {
+    font-size: 0.76rem;
+    color: var(--ap-muted);
+    font-weight: 600;
+  }
+
+  .ap-hero-visual img {
+    width: 100%;
+    border-radius: 28px;
+    box-shadow: 0 16px 38px rgba(74, 144, 226, 0.16);
+    transition: transform 0.35s ease;
+  }
+
+  .ap-hero-visual img:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Quick Rounded Icon Tiles */
+  .ap-quick-sec {
+    padding-block: 1.75rem 0.75rem;
+  }
+
+  .ap-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .ap-quick-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ap-quick-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  .ap-quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    padding: 0.9rem 0.6rem;
+    background: #ffffff;
+    border: 1.5px solid var(--ap-border);
+    border-radius: 20px;
+    box-shadow: var(--ap-shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ap-quick-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ap-shadow);
+    border-color: #9dc5f2;
+  }
+
+  .qt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .tone-sky .qt-icon { background: var(--ap-sky-soft); color: var(--ap-sky-deep); }
+  .tone-mint .qt-icon { background: var(--ap-mint-soft); color: #167a6f; }
+  .tone-lav .qt-icon { background: var(--ap-lavender-soft); color: #5449b8; }
+  .tone-peach .qt-icon { background: var(--ap-accent-soft); color: var(--ap-accent-dark); }
+
+  .qt-text strong {
+    display: block;
+    font-size: 0.87rem;
+    color: var(--ap-ink);
+  }
+
+  .qt-text small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ap-muted);
+  }
+
+  /* Featured Magazine Card (EdgeNova Only) */
+  .ap-featured-mag {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #fffaf6 65%, #f3f9ff 100%);
+    border: 2px solid var(--ap-accent);
+    border-radius: 28px;
+    padding: 1.65rem;
+    box-shadow: var(--ap-shadow-peach);
+  }
+
+  @media (min-width: 960px) {
+    .ap-featured-mag {
+      grid-template-columns: 1.08fr 0.92fr;
+      padding: 2rem;
+      align-items: center;
+    }
+  }
+
+  .fm-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .fm-brand-row h2 {
+    margin: 0 0 0.2rem;
+    font-size: clamp(1.28rem, 2vw, 1.65rem);
+  }
+
+  .fm-pos {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ap-sky-deep);
+  }
+
+  .fm-summary {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .fm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .fm-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .fm-right {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 560px) {
+    .fm-right {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .fm-spec-card {
+    background: #ffffff;
+    border: 1.5px solid #dce8f7;
+    border-radius: 18px;
+    padding: 0.95rem;
+  }
+
+  .fm-spec-warn {
+    background: #fff7f2;
+    border-color: #ffd3c0;
+  }
+
+  .fm-k {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--ap-accent-dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .fm-spec-card strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ap-ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .fm-spec-card small {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--ap-muted);
+    line-height: 1.45;
+  }
+
+  /* Knowledge Navigation Panel */
+  .ap-know-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .know-illust {
+    width: 100%;
+    border-radius: 16px;
+    transition: transform 0.28s ease;
+  }
+
+  .ap-know-card:hover .know-illust {
+    transform: scale(1.015);
+  }
+
+  .know-body h3 {
+    margin-top: 0.55rem;
+  }
+
+  .know-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+  }
+
+  .ap-know-mini h3 {
+    margin-top: 0.55rem;
+  }
+
+  /* FAQ Bubble Layout */
+  .ap-faq-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .ap-faq-layout {
+      grid-template-columns: 310px minmax(0, 1fr);
+    }
+  }
+
+  .ap-faq-cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Magazine Articles */
+  .ap-mag-articles {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ap-lead-article {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8ff 100%);
+    border-color: #c2dcf8;
+    padding: 1.65rem;
+  }
+
+  .ap-lead-article h3 {
+    font-size: clamp(1.22rem, 1.8vw, 1.5rem);
+    margin: 0.5rem 0;
+  }
+
+  .mag-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.77rem;
+    color: var(--ap-muted);
+  }
+
+  .mag-read {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ap-accent-dark);
+  }
+
+  .ap-sub-article h3 {
+    font-size: 1.04rem;
+    margin: 0.5rem 0 0.4rem;
+  }
+
+  .ap-sub-article p {
+    font-size: 0.86rem;
+    color: var(--ap-muted);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RankingShowcase from '../../components/RankingShowcase.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { BRANDS, TOTAL_BRANDS, TOTAL_PLANS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '2026–2027机场推荐排行榜：12家机场品牌参数对比与选购清单｜AirportPro 机场Pro';
+const description =
+  'AirportPro 2026–2027机场推荐排行榜，完整收录12家机场品牌档案与套餐记录，边缘节点EdgeNova为全站唯一重点推荐品牌，提供月付/年付/一次性不限时套餐与跨源冲突核验对比。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '2026–2027机场推荐排行榜', item: `${SITE.url}/airport-ranking-2026-2027/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027机场推荐排行榜（AirportPro 12家品牌数据库）',
+    numberOfItems: BRANDS.length,
+    itemListElement: BRANDS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      url: `${SITE.url}/brands/${b.id}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/airport-ranking-2026-2027/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '2026–2027机场推荐排行榜' }]} />
+      <span class="section-kicker">ANNUAL RANKING &amp; INDEX · 2026–2027</span>
+      <h1>2026–2027机场推荐排行榜：完整品牌索引与选购清单</h1>
+      <p class="section-sub">
+        收录 {TOTAL_BRANDS} 家机场品牌、{TOTAL_PLANS} 条套餐核验记录。边缘节点（EdgeNova）为全站唯一重点推荐品牌；其余 11 家严格按用户目录顺序展示，不构成性能排名。
+      </p>
+      <div class="page-meta-row mono">
+        <span>更新日期：{SITE.updatedAt}</span>
+        <span>原始价格快照：{SITE.snapshotDate}</span>
+        <span>证据口径：区分实付金额、折算月价与待核实项</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout callout-warn" style="margin-bottom: 1.5rem;">
+        <strong>下单前四项必核对：</strong>① 确认首次实际支付金额（避免把年付折算月价误当月付）；② 核对每月重置流量与一次性不限时流量包的有效期差异；③ 确认提供通用订阅链接（支持 Clash / Mihomo / Shadowrocket）；④ 首次购买新品牌优先选择最短周期验证本地运营商晚高峰表现。
+      </div>
+
+      <h2>12 家机场竖向目录圆章榜</h2>
+      <RankingShowcase brands={BRANDS} />
+
+      <h2 style="margin-top:2.5rem;">12 家机场品牌横向参数总表</h2>
+      <RankingTable brands={BRANDS} tableId="annual-ranking-table" />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>按细分场景直达专题榜单</h2>
+      <div class="grid grid-4">
+        <a href="/stable-airports/" class="card card-hover"><h3>稳定机场推荐</h3><p>聚焦 IPLC / IEPL 专线与多入口冗余。</p></a>
+        <a href="/best-airports/" class="card card-hover"><h3>好用机场推荐</h3><p>面向日常主力、多设备与流媒体场景。</p></a>
+        <a href="/value-airports/" class="card card-hover"><h3>高性价比机场</h3><p>平衡单位流量成本与线路架构。</p></a>
+        <a href="/cheap-airports/" class="card card-hover"><h3>便宜机场推荐</h3><p>低门槛月付、轻量年付与备用不限时包。</p></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

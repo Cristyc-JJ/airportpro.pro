@@ -1,0 +1,44 @@
+﻿FAQ_ID,分类,问题,答案字数,跨站查重状态
+"what-is-airport","机场基础知识","什么是“机场”？为什么大家都叫机场而不是梯子？",122,ORIGINAL_ANSWER
+"universal-sub-vs-app","机场基础知识","通用订阅和专用客户端有什么区别？",154,ORIGINAL_ANSWER
+"more-nodes-better","机场基础知识","机场节点越多越好吗？",109,ORIGINAL_ANSWER
+"what-is-sub-link","机场基础知识","机场订阅链接是什么？泄露了怎么办？",105,ORIGINAL_ANSWER
+"how-to-choose-2027","机场推荐与选购","2027机场推荐怎么选择？新手应该按什么顺序筛选？",146,ORIGINAL_ANSWER
+"criteria-good-airport","机场推荐与选购","好用机场有哪些判断标准？",143,ORIGINAL_ANSWER
+"criteria-stable-airport","机场推荐与选购","稳定机场怎么判断？只看测速截图靠谱吗？",128,ORIGINAL_ANSWER
+"pre-purchase-checklist","机场推荐与选购","新手机场购买前需要注意什么？",123,ORIGINAL_ANSWER
+"monthly-vs-annual","套餐价格","机场月付和年付区别？什么时候才值得买年付？",124,ORIGINAL_ANSWER
+"onetime-no-expiry","套餐价格","机场一次性不限时流量包怎么选择？真的永久有效吗？",125,ORIGINAL_ANSWER
+"monthly-quota-needed","套餐价格","日常使用一个月需要多少机场流量？",153,ORIGINAL_ANSWER
+"cheap-airport-reliable","套餐价格","几块钱的便宜机场靠谱吗？低价套餐有哪些局限？",117,ORIGINAL_ANSWER
+"how-multiplier-works","流量倍率","机场倍率如何计算？1×、2× 和 0.5× 分别代表什么？",123,ORIGINAL_ANSWER
+"lower-multiplier-better","流量倍率","机场节点倍率越低越好吗？",110,ORIGINAL_ANSWER
+"quota-fast-drain","流量倍率","为什么感觉机场流量消耗特别快？如何排查？",139,ORIGINAL_ANSWER
+"iplc-vs-iepl","线路技术","IPLC 和 IEPL 有什么区别？普通用户选哪个好？",128,ORIGINAL_ANSWER
+"what-is-bgp-airport","线路技术","BGP 机场是什么？和专线机场有什么不同？",127,ORIGINAL_ANSWER
+"relay-vs-direct","线路技术","中转机场和直连机场有什么区别？",109,ORIGINAL_ANSWER
+"choose-node-region","线路技术","香港、日本、新加坡、台湾、美国节点分别适合什么用途？",120,ORIGINAL_ANSWER
+"vpn-vs-airport","VPN与机场区别","VPN 和机场有什么区别？应该选商业 VPN 还是机场？",156,ORIGINAL_ANSWER
+"tizi-and-airport-same","VPN与机场区别","“梯子推荐”和“机场推荐”是一回事吗？",100,ORIGINAL_ANSWER
+"ai-tools-vpn-or-airport","VPN与机场区别","使用 ChatGPT、Claude、Gemini 等 AI 工具选机场要注意什么？",116,ORIGINAL_ANSWER
+"clash-import-steps","Clash客户端","Clash 机场订阅怎么导入？",157,ORIGINAL_ANSWER
+"clash-vs-mihomo","Clash客户端","旧版 Clash for Windows 还能用吗？为什么要换 Mihomo？",159,ORIGINAL_ANSWER
+"clash-tun-vs-system-proxy","Clash客户端","Clash 的系统代理和 TUN 模式有什么区别？",110,ORIGINAL_ANSWER
+"clash-rule-vs-global","Clash客户端","Clash 应该用规则模式（Rule）还是全局模式（Global）？",98,ORIGINAL_ANSWER
+"ios-shadowrocket-apple-id","iOS订阅","iPhone 使用 Shadowrocket（小火箭）为什么国区 App Store 搜不到？",140,ORIGINAL_ANSWER
+"ios-shadowrocket-import","iOS订阅","Shadowrocket 怎么导入机场订阅并开启分流？",128,ORIGINAL_ANSWER
+"ios-free-clients","iOS订阅","iOS 除了小火箭还有哪些支持机场订阅的客户端？",138,ORIGINAL_ANSWER
+"android-best-clients","Android订阅","Android 手机推荐用哪款客户端导入机场订阅？",143,ORIGINAL_ANSWER
+"android-keep-alive","Android订阅","安卓手机锁屏后代理总是自动断开怎么办？",88,ORIGINAL_ANSWER
+"android-per-app-proxy","Android订阅","安卓客户端如何设置分应用代理，让银行和国产 App 不走代理？",101,ORIGINAL_ANSWER
+"windows-best-client","Windows客户端","Windows 电脑新手最推荐装哪款机场客户端？",133,ORIGINAL_ANSWER
+"windows-proxy-leftover","Windows客户端","Windows 关掉代理软件后网页全都打不开了怎么办？",89,ORIGINAL_ANSWER
+"windows-time-sync","Windows客户端","为什么系统时间不准会导致 Windows 节点全部连不上？",101,ORIGINAL_ANSWER
+"peak-hour-slow","机场连接问题","机场晚高峰（20:00–23:30）速度慢怎么办？",137,ORIGINAL_ANSWER
+"connection-failed","机场连接问题","机场节点突然全部连接失败怎么办？",131,ORIGINAL_ANSWER
+"sub-update-failed","机场连接问题","机场订阅链接更新失败（报超时或 403/502）怎么办？",166,ORIGINAL_ANSWER
+"streaming-not-unlock","机场连接问题","连上机场后 Netflix 只能看自制剧或 ChatGPT 报错怎么办？",119,ORIGINAL_ANSWER
+"free-trial-trustworthy","机场风险与退款","机场免费试用可信吗？试用时应该注意什么？",115,ORIGINAL_ANSWER
+"detect-outage-vs-runaway","机场风险与退款","如何判断机场是临时故障还是已经失联跑路？",134,ORIGINAL_ANSWER
+"airport-refund-policy","机场风险与退款","机场买完觉得不好用可以退款吗？",108,ORIGINAL_ANSWER
+"backup-airport-strategy","机场风险与退款","为什么老用户常建议“主力月付 + 备用不限时”双机场策略？",113,ORIGINAL_ANSWER

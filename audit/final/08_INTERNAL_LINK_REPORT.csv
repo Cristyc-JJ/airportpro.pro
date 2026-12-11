@@ -1,0 +1,37 @@
+﻿来源文章URL,站内链接数,目标内部链接列表,是否达标(>=3)
+"/articles/2026-2027-airport-ranking-buying-guide/",8,"/airport-ranking-2026-2027/ ; /brands/ ; /airport-pricing/ ; /airport-lines/ ; /clash-airports/ ; /risk-watch/ ; /vpn-airports/ ; /faq/",PASS
+"/articles/2027-best-airports-by-use-case/",11,"/brands/ ; /brands/edgenova/ ; /brands/jilianyun/ ; /brands/dalaoyun/ ; /airport-lines/ ; /airport-pricing/ ; /clash-airports/ ; /airport-ranking-2026-2027/ ; /vpn-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/stable-airports-line-and-experience-analysis/",7,"/airport-lines/ ; /brands/ ; /clash-airports/ ; /airport-ranking-2026-2027/ ; /airport-pricing/ ; /risk-watch/ ; /faq/",PASS
+"/articles/high-value-airports-pricing-and-traffic-comparison/",7,"/brands/ ; /airport-pricing/ ; /articles/cheap-airports-monthly-vs-onetime/ ; /risk-watch/ ; /airport-ranking-2026-2027/ ; /airport-lines/ ; /faq/",PASS
+"/articles/cheap-airports-monthly-vs-onetime/",7,"/brands/ ; /airport-pricing/ ; /risk-watch/ ; /clash-airports/ ; /airport-ranking-2026-2027/ ; /airport-lines/ ; /faq/",PASS
+"/articles/vpn-vs-airport-differences-explained/",8,"/vpn-airports/ ; /airport-lines/ ; /airport-pricing/ ; /clash-airports/ ; /airport-ranking-2026-2027/ ; /risk-watch/ ; /faq/ ; /brands/",PASS
+"/articles/2027-tizi-recommend-airport-and-vpn-guide/",8,"/vpn-airports/ ; /brands/ ; /airport-pricing/ ; /clash-airports/ ; /airport-ranking-2026-2027/ ; /airport-lines/ ; /risk-watch/ ; /faq/",PASS
+"/articles/clash-airports-compatibility-and-subscription-guide/",7,"/clash-airports/ ; /brands/ ; /airport-lines/ ; /risk-watch/ ; /airport-ranking-2026-2027/ ; /airport-pricing/ ; /faq/",PASS
+"/articles/airport-monthly-vs-annual-plan-guide/",6,"/airport-pricing/ ; /brands/ ; /risk-watch/ ; /articles/airport-multiplier-and-traffic-calculation/ ; /faq/ ; /airport-ranking-2026-2027/",PASS
+"/articles/airport-no-expiry-traffic-pack-guide/",6,"/airport-pricing/ ; /articles/airport-multiplier-and-traffic-calculation/ ; /brands/ ; /airport-ranking-2026-2027/ ; /risk-watch/ ; /faq/",PASS
+"/articles/airport-multiplier-and-traffic-calculation/",6,"/airport-pricing/ ; /articles/how-to-compare-airport-plan-pricing/ ; /brands/ ; /airport-ranking-2026-2027/ ; /risk-watch/ ; /faq/",PASS
+"/articles/how-to-compare-airport-plan-pricing/",6,"/airport-pricing/ ; /articles/airport-monthly-vs-annual-plan-guide/ ; /brands/ ; /airport-ranking-2026-2027/ ; /risk-watch/ ; /faq/",PASS
+"/articles/airport-free-trial-checklist/",9,"/risk-watch/ ; /articles/airport-multiplier-and-traffic-calculation/ ; /articles/how-to-compare-airport-plan-pricing/ ; /airport-pricing/ ; /articles/airport-monthly-vs-annual-plan-guide/ ; /articles/airport-no-expiry-traffic-pack-guide/ ; /brands/ ; /airport-ranking-2026-2027/ ; /faq/",PASS
+"/articles/what-is-iplc-airport/",4,"/stable-airports/ ; /airport-lines/ ; /airport-pricing/ ; /brands/",PASS
+"/articles/what-is-iepl-airport/",4,"/airport-lines/ ; /airport-pricing/ ; /stable-airports/ ; /brands/",PASS
+"/articles/iplc-vs-iepl-differences/",4,"/brands/ ; /airport-lines/ ; /airport-pricing/ ; /stable-airports/",PASS
+"/articles/bgp-airport-routing-explained/",4,"/airport-lines/ ; /stable-airports/ ; /brands/ ; /airport-pricing/",PASS
+"/articles/relay-vs-dedicated-line-airports/",4,"/airport-lines/ ; /airport-pricing/ ; /stable-airports/ ; /brands/",PASS
+"/articles/how-to-choose-airport-node-regions/",4,"/airport-lines/ ; /stable-airports/ ; /airport-pricing/ ; /brands/",PASS
+"/articles/clash-verge-rev-subscription-tutorial/",4,"/clients/ ; /clash-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/mihomo-airport-subscription-guide/",4,"/clients/ ; /clash-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/shadowrocket-airport-import-tutorial/",4,"/clients/ ; /clash-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/v2rayn-airport-subscription-tutorial/",4,"/clients/ ; /clash-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/sing-box-airport-configuration-guide/",4,"/clients/ ; /clash-airports/ ; /risk-watch/ ; /faq/",PASS
+"/articles/airport-pre-purchase-checklist/",6,"/airport-pricing/ ; /clients/ ; /brands/ ; /risk-watch/ ; /faq/ ; /corrections/",PASS
+"/articles/airport-node-connection-failed-troubleshooting/",5,"/risk-watch/ ; /clients/ ; /brands/ ; /faq/ ; /corrections/",PASS
+"/articles/airport-peak-hour-slow-speed-fixes/",6,"/clients/ ; /airport-pricing/ ; /brands/ ; /risk-watch/ ; /faq/ ; /corrections/",PASS
+"/articles/how-to-verify-airport-service-status/",6,"/risk-watch/ ; /brands/ ; /clients/ ; /faq/ ; /airport-pricing/ ; /corrections/",PASS
+"/articles/airport-subscription-link-expired-fixes/",6,"/risk-watch/ ; /clients/ ; /brands/ ; /airport-pricing/ ; /faq/ ; /corrections/",PASS
+"/articles/airport-risk-watch-and-verification-methodology/",6,"/risk-watch/ ; /brands/ ; /airport-pricing/ ; /clients/ ; /faq/ ; /corrections/",PASS
+"/articles/beginner-airport-buying-guide-2027/",8,"/airport-buying-guide/ ; /airport-pricing/ ; /clients/ ; /troubleshooting/ ; /brands/ ; /airport-ranking-2026-2027/ ; /brands/edgenova/ ; /faq/",PASS
+"/articles/airport-multi-device-limit-guide/",7,"/airport-buying-guide/ ; /troubleshooting/ ; /airport-pricing/ ; /brands/ ; /brands/edgenova/ ; /clients/ ; /faq/",PASS
+"/articles/airport-renewal-and-plan-upgrade-guide/",7,"/airport-ranking-2026-2027/ ; /airport-buying-guide/ ; /airport-pricing/ ; /brands/ ; /brands/edgenova/ ; /troubleshooting/ ; /faq/",PASS
+"/articles/are-more-airport-nodes-always-better/",7,"/airport-lines/ ; /data-methodology/ ; /clients/ ; /brands/ ; /brands/edgenova/ ; /troubleshooting/ ; /faq/",PASS
+"/articles/airport-abnormal-traffic-consumption-fixes/",6,"/clients/ ; /troubleshooting/ ; /brands/ ; /brands/edgenova/ ; /data-methodology/ ; /faq/",PASS
+"/articles/airport-vpn-proxy-client-relationship/",8,"/vpn-airports/ ; /airport-lines/ ; /troubleshooting/ ; /clients/ ; /brands/ ; /brands/edgenova/ ; /data-methodology/ ; /faq/",PASS

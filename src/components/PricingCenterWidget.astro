@@ -1,0 +1,149 @@
+---
+import { BRANDS, formatPrice } from '../data/brands';
+
+interface PlanRow {
+  brandId: string;
+  brandName: string;
+  order: number;
+  planName: string;
+  cycle: string;
+  actualPrice: number;
+  monthlyEq: number | null;
+  quotaText: string;
+  quotaPeriod: string;
+  tab: 'monthly' | 'annual' | 'quarterly' | 'onetime';
+}
+
+const monthlyRows: PlanRow[] = [];
+const annualRows: PlanRow[] = [];
+const quarterlyRows: PlanRow[] = [];
+const onetimeRows: PlanRow[] = [];
+
+for (const b of BRANDS) {
+  const m = b.plans.find((p) => p.billingCycle === '月付' && p.actualPrice != null);
+  if (m && m.actualPrice != null) {
+    monthlyRows.push({
+      brandId: b.id, brandName: b.name, order: b.order,
+      planName: m.name, cycle: '月付', actualPrice: m.actualPrice,
+      monthlyEq: m.monthlyEquivalent, quotaText: m.quotaText, quotaPeriod: m.quotaPeriod, tab: 'monthly',
+    });
+  }
+  const a = b.plans.find((p) => p.billingCycle === '年付' && p.actualPrice != null);
+  if (a && a.actualPrice != null) {
+    annualRows.push({
+      brandId: b.id, brandName: b.name, order: b.order,
+      planName: a.name, cycle: '年付', actualPrice: a.actualPrice,
+      monthlyEq: a.monthlyEquivalent, quotaText: a.quotaText, quotaPeriod: a.quotaPeriod, tab: 'annual',
+    });
+  }
+  const q = b.plans.find((p) => p.billingCycle === '季付' && p.actualPrice != null);
+  if (q && q.actualPrice != null) {
+    quarterlyRows.push({
+      brandId: b.id, brandName: b.name, order: b.order,
+      planName: q.name, cycle: '季付', actualPrice: q.actualPrice,
+      monthlyEq: q.monthlyEquivalent, quotaText: q.quotaText, quotaPeriod: q.quotaPeriod, tab: 'quarterly',
+    });
+  }
+  const o = b.plans.find((p) => p.isNoExpiry && p.actualPrice != null);
+  if (o && o.actualPrice != null) {
+    onetimeRows.push({
+      brandId: b.id, brandName: b.name, order: b.order,
+      planName: o.name, cycle: '一次性不限时', actualPrice: o.actualPrice,
+      monthlyEq: null, quotaText: o.quotaText, quotaPeriod: '一次性总流量', tab: 'onetime',
+    });
+  }
+}
+
+interface Props {
+  limit?: number;
+}
+
+const { limit = 12 } = Astro.props;
+const tabs = [
+  { id: 'monthly', label: `月付套餐（${monthlyRows.length}家）`, rows: monthlyRows.slice(0, limit) },
+  { id: 'annual', label: `年付套餐（${annualRows.length}家）`, rows: annualRows.slice(0, limit) },
+  { id: 'quarterly', label: `季付套餐（${quarterlyRows.length}家）`, rows: quarterlyRows.slice(0, limit) },
+  { id: 'onetime', label: `一次性 / 不限时流量包（${onetimeRows.length}家）`, rows: onetimeRows.slice(0, limit) },
+];
+---
+
+<div class="ap-pricing-widget" data-pricing-tabs>
+  <div class="filter-bar" role="tablist" aria-label="按计费周期切换套餐">
+    {tabs.map((t, i) => (
+      <button
+        type="button"
+        role="tab"
+        class:list={['chip', { 'is-active': i === 0 }]}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-ptab-btn={t.id}
+      >
+        {t.label}
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((t, i) => (
+    <div class="table-wrap" role="tabpanel" data-ptab-panel={t.id} hidden={i !== 0}>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>代表套餐名称</th>
+            <th>实际计费周期</th>
+            <th>实际支付金额</th>
+            <th>折算月均（仅周期套餐）</th>
+            <th>流量与有效期口径</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          {t.rows.map((r) => (
+            <tr>
+              <td>
+                <a href={`/brands/${r.brandId}/`} class="p-brand"><strong>{r.brandName}</strong></a>
+                {r.brandId === 'edgenova' && <span class="badge badge-accent" style="margin-left:0.4rem;">唯一重点推荐</span>}
+              </td>
+              <td>{r.planName}</td>
+              <td><span class="badge badge-neutral">{r.cycle}</span></td>
+              <td class="num"><strong>{formatPrice(r.actualPrice)}</strong></td>
+              <td class="num">
+                {r.monthlyEq != null ? `${formatPrice(r.monthlyEq)}/月` : '一次性买断不折算'}
+              </td>
+              <td class="num">{r.quotaText}（{r.quotaPeriod}）</td>
+              <td><a href={`/brands/${r.brandId}/`} class="btn btn-outline btn-sm">全部套餐</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pricing-tabs]').forEach((box) => {
+    const btns = box.querySelectorAll<HTMLButtonElement>('[data-ptab-btn]');
+    const panels = box.querySelectorAll<HTMLElement>('[data-ptab-panel]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.ptabBtn;
+        btns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.ptabPanel !== target;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .p-brand {
+    color: var(--ap-ink);
+  }
+  .p-brand:hover {
+    color: var(--ap-accent);
+  }
+</style>

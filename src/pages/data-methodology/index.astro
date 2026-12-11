@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { SITE, STATUS_META, type EvidenceStatus } from '../../data/site';
+
+const title = '机场资料核验中心：数据来源、冲突处理与评测方法论｜AirportPro 机场Pro';
+const description =
+  '公开 AirportPro 的四级数据源优先级、跨源价格冲突透明公示规则、五维统一评测标准、六级资料状态定义与更新日期记录规范。';
+
+const statusKeys: EvidenceStatus[] = ['verified', 'tested', 'pending_evidence', 'risk_watch', 'historical', 'paused'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场资料核验中心', item: `${SITE.url}/data-methodology/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/data-methodology/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场资料核验中心' }]} />
+      <span class="section-kicker">DATA GOVERNANCE &amp; METHODOLOGY</span>
+      <h1>机场资料核验中心：来源分级、冲突规则与状态定义</h1>
+      <p class="section-sub">
+        AirportPro 坚持“数据真实、口径透明、冲突留档、不编造实测”四项底线，本页完整公开本站每一条价格、线路与状态标签背后的核验逻辑。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:920px;">
+      <h2>一、四级数据源优先级</h2>
+      <ol>
+        <li><strong>第一优先级（用户项目已确认档案）</strong>：以项目内正式归档的价格快照与用户指定官方入口为基准。</li>
+        <li><strong>第二优先级（品牌官网与结算页实时展示）</strong>：实际下单支付时以品牌官方商店实时页面条款为最终依据。</li>
+        <li><strong>第三优先级（参考网站公开资料）</strong>：用于交叉比对与补全参考字段，未经官网直接确认的字段严格标记为 <code>REFERENCE_ONLY</code>。</li>
+        <li><strong>第四优先级（历史快照记录）</strong>：仅保留作历史趋势参考，严禁伪装成当日实时价格或当日实测。</li>
+      </ol>
+
+      <h2>二、跨源冲突处理规则</h2>
+      <p>
+        当不同来源在年付价格（如边缘节点 ¥98/年 vs ¥89/年）、一次性流量包（¥100/100GB vs ¥168/200GB）、月流量配额或协议列表上出现差异时，AirportPro 绝不擅自挑选低价吸引点击，而是统一标记 <code>CONFLICT</code>，在对应品牌详情页并列展示双口径来源与差异说明。
+      </p>
+
+      <h2>三、六级资料状态标签</h2>
+      <div class="grid grid-3" style="margin-block:1rem;">
+        {statusKeys.map((k) => (
+          <div class="card">
+            <StatusBadge status={k} showTitle={false} />
+            <p style="margin-top:0.55rem;margin-bottom:0;font-size:0.84rem;">{STATUS_META[k].shortDesc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>四、官方入口与 CTA 安全底线</h2>
+      <ul>
+        <li>完整保留用户指定入口的域名、路径、Hash 路由与大小写敏感 <code>code</code> 参数。</li>
+        <li>未通过有效注册页面核验的候选入口（如云界线）强制禁用直接跳转 CTA；明文 <code>HTTP</code> 入口（如榴莲云）不擅自改写为 HTTPS 并附安全提示。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

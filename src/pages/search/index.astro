@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜AirportPro 机场Pro"
+  description="搜索 AirportPro 机场Pro 12家品牌档案、套餐价格、IPLC/IEPL线路知识、Clash/Shadowrocket教程与FAQ。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '站内搜索' }]} />
+      <h1>站内全文检索（Pagefind）</h1>
+      <p class="section-sub">支持即时检索 12 家机场品牌档案、30 篇深度文章、线路知识与 43 问 FAQ。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+      <div id="ap-pagefind-search"></div>
+      <script is:inline src="/pagefind/pagefind-ui.js"></script>
+      <script is:inline>
+        window.addEventListener('DOMContentLoaded', function () {
+          if (typeof PagefindUI !== 'undefined') {
+            new PagefindUI({
+              element: '#ap-pagefind-search',
+              showSubResults: true,
+              translations: {
+                placeholder: '输入品牌名、线路（如 IPLC / IEPL）、客户端或问题关键词...',
+                zero_results: '未找到与“[SEARCH_TERM]”相关的记录，请尝试更换关键词。',
+              },
+            });
+          } else {
+            document.getElementById('ap-pagefind-search').innerHTML =
+              '<p>请先运行构建与 Pagefind 索引以启用离线全文搜索。</p>';
+          }
+        });
+      </script>
+    </div>
+  </section>
+</BaseLayout>

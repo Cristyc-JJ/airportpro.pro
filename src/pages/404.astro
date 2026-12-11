@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404）｜AirportPro 机场Pro"
+  description="您访问的页面不存在或已迁移，可返回 AirportPro 机场Pro 首页或使用站内搜索查找机场推荐、品牌档案与教程。"
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align:center;max-width:640px;padding-block:2.5rem;">
+      <img
+        src="/images/anime/illust-404-lost.svg"
+        alt="小云猫机器人 Milo 在云端寻找 404 丢失页面"
+        width="360"
+        height="220"
+        style="margin:0 auto 1.25rem;border-radius:24px;"
+      />
+      <h1>小云猫没找到这个页面（404）</h1>
+      <p>您请求的链接可能已更新或拼写有误，可以从下方快速回到 AirportPro 核心频道。</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-top:1.5rem;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/airport-ranking-2026-2027/" class="btn btn-navy">2026–2027 排行榜</a>
+        <a href="/brands/" class="btn btn-outline">12 家品牌库</a>
+        <a href="/search/" class="btn btn-outline">站内搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

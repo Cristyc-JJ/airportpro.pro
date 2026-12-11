@@ -1,0 +1,64 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="ap-breadcrumb" aria-label="面包屑导航">
+  <ol>
+    <li><a href="/">首页</a></li>
+    {items.map((item, idx) => (
+      <li>
+        <span class="sep" aria-hidden="true">/</span>
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .ap-breadcrumb {
+    margin-bottom: 0.85rem;
+    font-size: 0.84rem;
+    color: var(--ap-muted);
+  }
+
+  .ap-breadcrumb ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .ap-breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .ap-breadcrumb a {
+    color: var(--ap-muted);
+  }
+
+  .ap-breadcrumb a:hover {
+    color: var(--ap-navy);
+  }
+
+  .ap-breadcrumb .sep {
+    opacity: 0.5;
+  }
+</style>

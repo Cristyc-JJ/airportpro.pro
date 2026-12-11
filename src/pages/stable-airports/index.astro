@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { getBrandsByCategory } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const brands = getBrandsByCategory('stable');
+const title = '稳定机场推荐（2026–2027）：专线架构、冗余入口与晚高峰选购清单｜AirportPro 机场Pro';
+const description =
+  'AirportPro 稳定机场推荐专题，围绕IPLC/IEPL跨境专线、三网BGP冗余入口与持续运维状态筛选收录品牌，帮助你避开晚高峰频繁断流与丢包陷阱。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '稳定机场推荐', item: `${SITE.url}/stable-airports/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027 稳定机场推荐清单',
+    numberOfItems: brands.length,
+    itemListElement: brands.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      url: `${SITE.url}/brands/${b.id}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/stable-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '稳定机场推荐' }]} />
+      <span class="section-kicker">STABILITY FOCUS · IPLC / IEPL / BGP</span>
+      <h1>稳定机场推荐：看懂专线冗余与晚高峰可用性</h1>
+      <p class="section-sub">
+        筛选资料中标注 IPLC、IEPL 或三网 BGP 中转架构的品牌（共 {brands.length} 家）。稳定不是单次白天跑出 500Mbps 的截图，而是 20:00–23:30 晚高峰连续多日低丢包、低抖动且维护响应及时。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RankingTable brands={brands} tableId="stable-table" />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>判断稳定机场的四个实操核查点</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>1. 核对套餐对应的真实线路</h3><p>同一品牌的高低价套餐可能使用不同入口，切勿把年付/高阶套餐的专线标注直接套用至低价基础档。</p></div>
+        <div class="card"><h3>2. 多运营商交叉验证</h3><p>电信、联通、移动在不同入口机房表现差异明显，首次务必用月付在本地宽带与蜂窝网络双端验证。</p></div>
+        <div class="card"><h3>3. 关注倍率与峰值限速</h3><p>过低价格配超高流量却宣称全专线往往存在超售风险，合理的定价区间更能维持带宽冗余。</p></div>
+        <div class="card"><h3>4. 搭配不限时备用包</h3><p>稳定工作流离不开异构备用：主力月付 + 不同上游的不限时流量包是最稳妥的不断网组合。</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

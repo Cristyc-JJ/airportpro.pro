@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const title = 'VPN机场推荐（2026–2027）：VPN与代理机场的本质区别与选购边界｜AirportPro';
+const description =
+  '独立解析传统商业VPN与现代代理机场在协议、分流效率、客户端生态、晚高峰速度与价格上的核心差异，帮助用户按真实场景决定选VPN还是选机场。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'VPN机场推荐', item: `${SITE.url}/vpn-airports/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/vpn-airports/" jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'VPN机场推荐' }]} />
+      <span class="section-kicker">STANDALONE TOPIC · VPN VS AIRPORT</span>
+      <h1>VPN 机场推荐：先看懂商业 VPN 与代理机场的边界</h1>
+      <p class="section-sub">
+        AirportPro 将「VPN 与梯子知识」与机场主榜单严格分设：商业 VPN 强于全局隐私隧道与开箱即用 App，而代理机场强于国内外精细分流、现代传输协议与多地区性价比。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>传统商业 VPN vs 代理机场：六大核心维度对照</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>传统商业 VPN</th>
+              <th>现代代理机场（Airport）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>核心协议</strong></td>
+              <td>WireGuard / OpenVPN / IKEv2</td>
+              <td>Shadowsocks / Trojan / VLESS / Hysteria2 / AnyTLS</td>
+            </tr>
+            <tr>
+              <td><strong>分流能力</strong></td>
+              <td>以全局隧道为主，细粒度规则较弱</td>
+              <td>配合 Clash / Mihomo / Shadowrocket 可实现毫秒级国内外智能分流</td>
+            </tr>
+            <tr>
+              <td><strong>客户端形态</strong></td>
+              <td>服务商专属官方 App，绑定单一品牌</td>
+              <td>支持通用订阅链接，开源客户端可自由切换多套机场备份</td>
+            </tr>
+            <tr>
+              <td><strong>跨境晚高峰</strong></td>
+              <td>部分海外节点走普通公网，复杂环境下易受限</td>
+              <td>可选 IPLC / IEPL 专线或三网 BGP 中转，针对跨境链路优化</td>
+            </tr>
+            <tr>
+              <td><strong>计费模式</strong></td>
+              <td>多按 1–2 年订阅制、不限流量但限制设备</td>
+              <td>月付 / 年付 / 一次性不限时流量包灵活组合，入门门槛更低</td>
+            </tr>
+            <tr>
+              <td><strong>典型适用人群</strong></td>
+              <td>海外常驻办公、公共 Wi-Fi 加密、不愿折腾订阅导入</td>
+              <td>日常高频中英双语访问、AI 工具、开发者、流媒体与多端分流</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/articles/vpn-vs-airport-differences-explained/" class="btn btn-primary">阅读深度专题：VPN 与机场区别 →</a>
+        <a href="/airport-ranking-2026-2027/" class="btn btn-navy">查看 2026–2027 机场推荐榜</a>
+        <a href="/tizi-recommend/" class="btn btn-outline">进入梯子推荐专题</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

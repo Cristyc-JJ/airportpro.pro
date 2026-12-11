@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="AirportPro 机场Pro 2026-2027 机场推荐年度专业评测门户">
+  <rect width="1200" height="630" fill="#14181F"/>
+  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#0F2A44" stroke="#284B6E" stroke-width="2"/>
+  <circle cx="980" cy="180" r="180" stroke="#E8591C" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="980" cy="180" r="110" stroke="#FBF9F5" stroke-opacity="0.12" stroke-width="1.5"/>
+  <path d="M740 420 Q870 250 1070 160" stroke="#E8591C" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="1070" cy="160" r="11" fill="#E8591C" stroke="#FBF9F5" stroke-width="3"/>
+  <circle cx="740" cy="420" r="8" fill="#FBF9F5"/>
+
+  <!-- Brand Lockup -->
+  <rect x="86" y="88" width="60" height="60" rx="14" fill="#E8591C"/>
+  <path d="M102 130L116 100L130 130" stroke="#FBF9F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M107 121H125" stroke="#FBF9F5" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="164" y="128" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="34" font-weight="800">Airport<tspan fill="#F47942">Pro</tspan> · 机场Pro</text>
+
+  <text x="86" y="242" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="56" font-weight="800">2026–2027 机场推荐</text>
+  <text x="86" y="314" fill="#F47942" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="42" font-weight="700">看懂机场，选对线路。</text>
+  <text x="86" y="382" fill="#C7D5E4" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="24">29 家机场品牌数据库 · 套餐实付/折算双口径比较 · IPLC/IEPL 线路图鉴 · 风险观察</text>
+
+  <rect x="86" y="458" width="320" height="52" rx="10" fill="#16283B" stroke="#30567C"/>
+  <text x="246" y="491" text-anchor="middle" fill="#FBF9F5" font-family="ui-monospace, monospace" font-size="22" font-weight="700">airportpro.pro</text>
+</svg>

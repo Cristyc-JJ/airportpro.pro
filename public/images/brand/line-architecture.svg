@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" fill="none" role="img" aria-label="AirportPro 机场线路架构对比图：IPLC、IEPL、BGP中转与公网直连">
+  <rect width="920" height="380" rx="16" fill="#FFFFFF" stroke="#E1E5EC" stroke-width="1.5"/>
+  <rect x="0" y="0" width="920" height="52" rx="16" fill="#0F3D66"/>
+  <rect x="0" y="36" width="920" height="16" fill="#0F3D66"/>
+  <text x="28" y="32" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="15.5" font-weight="700">机场主流线路架构传输路径对比（IPLC / IEPL / BGP 中转 / 直连）</text>
+  <text x="734" y="32" fill="#A9C8E4" font-family="ui-monospace, monospace" font-size="11.5">AIRPORTPRO LAB</text>
+
+  <!-- Column Headers -->
+  <text x="88" y="82" text-anchor="middle" fill="#5B6576" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">用户设备</text>
+  <text x="275" y="82" text-anchor="middle" fill="#5B6576" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">境内入口 / 中转</text>
+  <text x="530" y="82" text-anchor="middle" fill="#5B6576" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">跨境传输介质</text>
+  <text x="792" y="82" text-anchor="middle" fill="#5B6576" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">海外落地出口</text>
+
+  <!-- Row 1: IPLC -->
+  <rect x="24" y="96" width="872" height="58" rx="10" fill="#FFF7F3" stroke="#F5CDB9"/>
+  <rect x="38" y="110" width="102" height="30" rx="6" fill="#E8591C"/>
+  <text x="89" y="129" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">IPLC 专线</text>
+  <line x1="140" y1="125" x2="205" y2="125" stroke="#E8591C" stroke-width="2.2"/>
+  <rect x="205" y="108" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#E8591C"/>
+  <text x="275" y="129" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">运营商内网入口</text>
+  <line x1="345" y1="125" x2="405" y2="125" stroke="#E8591C" stroke-width="2.8"/>
+  <rect x="405" y="108" width="250" height="34" rx="6" fill="#0F3D66"/>
+  <text x="530" y="129" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">国际私有出租电路 · 绕开公网拥堵</text>
+  <line x1="655" y1="125" x2="718" y2="125" stroke="#E8591C" stroke-width="2.2"/>
+  <rect x="718" y="108" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#0F3D66"/>
+  <text x="798" y="129" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">港/日/新/美落地机</text>
+
+  <!-- Row 2: IEPL -->
+  <rect x="24" y="166" width="872" height="58" rx="10" fill="#F4F8FC" stroke="#C7DAEC"/>
+  <rect x="38" y="180" width="102" height="30" rx="6" fill="#0F3D66"/>
+  <text x="89" y="199" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">IEPL 专线</text>
+  <line x1="140" y1="195" x2="205" y2="195" stroke="#0F3D66" stroke-width="2.2"/>
+  <rect x="205" y="178" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#0F3D66"/>
+  <text x="275" y="199" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">二层以太网入口</text>
+  <line x1="345" y1="195" x2="405" y2="195" stroke="#0F3D66" stroke-width="2.8"/>
+  <rect x="405" y="178" width="250" height="34" rx="6" fill="#184F80"/>
+  <text x="530" y="199" text-anchor="middle" fill="#FBF9F5" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">端到端以太专线 · 低抖动高带宽</text>
+  <line x1="655" y1="195" x2="718" y2="195" stroke="#0F3D66" stroke-width="2.2"/>
+  <rect x="718" y="178" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#0F3D66"/>
+  <text x="798" y="199" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">原生/常规海外落地</text>
+
+  <!-- Row 3: BGP Relay -->
+  <rect x="24" y="236" width="872" height="58" rx="10" fill="#F7F8FA" stroke="#DCE1E8"/>
+  <rect x="38" y="250" width="102" height="30" rx="6" fill="#2C3545"/>
+  <text x="89" y="269" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">BGP 中转</text>
+  <line x1="140" y1="265" x2="205" y2="265" stroke="#2C3545" stroke-width="2"/>
+  <rect x="205" y="248" width="140" height="34" rx="6" fill="#FFFFFF" stroke="#9AA5B4"/>
+  <text x="275" y="269" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">三网 BGP 隧道入口</text>
+  <line x1="345" y1="265" x2="405" y2="265" stroke="#5B6576" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="405" y="248" width="250" height="34" rx="6" fill="#EEF1F6" stroke="#BFC8D6"/>
+  <text x="530" y="269" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">优化公网/隧道转发 · 性价比均衡</text>
+  <line x1="655" y1="265" x2="718" y2="265" stroke="#5B6576" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="718" y="248" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#9AA5B4"/>
+  <text x="798" y="269" text-anchor="middle" fill="#14181F" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="600">多地区落地节点</text>
+
+  <!-- Row 4: Direct -->
+  <rect x="24" y="306" width="872" height="54" rx="10" fill="#FBF9F5" stroke="#E5E2DC"/>
+  <rect x="38" y="318" width="102" height="30" rx="6" fill="#6B7280"/>
+  <text x="89" y="337" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">公网直连</text>
+  <line x1="140" y1="333" x2="405" y2="333" stroke="#8C95A4" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <rect x="405" y="316" width="250" height="34" rx="6" fill="#F3F4F6" stroke="#D1D5DB"/>
+  <text x="530" y="337" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12">普通国际公网出口（晚高峰易波动）</text>
+  <line x1="655" y1="333" x2="718" y2="333" stroke="#8C95A4" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <rect x="718" y="316" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <text x="798" y="337" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Noto Sans SC', sans-serif" font-size="12">低成本入门/备用</text>
+</svg>
