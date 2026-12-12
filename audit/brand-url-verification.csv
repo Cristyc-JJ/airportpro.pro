@@ -1,7 +1,7 @@
 ﻿序号,品牌名,Slug,指定官方入口URL,协议,保留参数完整,CTA启用状态,核验状态,核验备注
 01,"边缘节点",edgenova,"https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
 02,"极连云",jilianyun,"https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
-03,"光年梯",lightyear,"https://Rumors.gntaff.com/#/?code=5bgItxnH",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
+03,"光年梯",lightyear,"https://gnt001.gntvipaff.cc/#/?code==5bgItxnH",HTTPS,NO,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
 04,"速界",speedworld,"https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
 05,"快狸",kuaili,"https://yj2081.kuailiaff.com/#/register?code=531W9eSU",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"
 06,"可信云",kosing,"https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx",HTTPS,YES,ENABLED,VERIFIED_USER_INPUT,"完整保留域名、路径、Hash 路由与大小写敏感 code 参数"

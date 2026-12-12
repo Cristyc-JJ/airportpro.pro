@@ -598,7 +598,7 @@ export const BRANDS_PART_1: AirportBrand[] = [
       '跨源核对中发现两处差异需要透明说明：其一，常规年付档位在本地正式档案（¥160 / ¥320 / ¥667）与参考站（¥172.8 / ¥326.4 / ¥652.8）之间略有不同；其二，正式档案仅提及 VLESS 协议，而两家参考站同时记录了 VLESS、Trojan 与 Hysteria 2。两者均已如实标记，方便购前在面板确认。',
       '当前资料未收录光年梯的一次性不限时流量包，更适合按月或按年有固定周期需求的日常用户。',
     ],
-    officialUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    officialUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
     ctaEnabled: true,
     urlProtocol: 'HTTPS',
     urlVerificationStatus: 'VERIFIED_USER_INPUT',
@@ -840,7 +840,7 @@ export const BRANDS_PART_1: AirportBrand[] = [
       detailPage: 'VERIFIED',
     },
     provenance: [
-      { field: 'officialUrl', value: 'https://Rumors.gntaff.com/#/?code=5bgItxnH', source: '用户本轮指定入口', source_url: 'https://Rumors.gntaff.com/#/?code=5bgItxnH', source_type: 'user_confirmed', verified_at: '2026-12-11', verification_status: 'VERIFIED' },
+      { field: 'officialUrl', value: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH', source: '用户本轮指定入口', source_url: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH', source_type: 'user_confirmed', verified_at: '2026-12-11', verification_status: 'VERIFIED' },
       { field: 'annual_limited', value: '¥89/年 50GB/月', source: '02_机场品牌档案_V3.0 + 双参考站一致', source_url: 'https://jichangssr.vip/plans/', source_type: 'user_confirmed', verified_at: '2026-12-11', verification_status: 'VERIFIED' },
     ],
   },
