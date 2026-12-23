@@ -21,7 +21,12 @@ export const BRANDS_PART_1: AirportBrand[] = [
       '客户端与协议方面，边缘节点面向通用订阅生态，兼容 Clash Verge Rev、Mihomo、Shadowrocket、v2rayN 与 sing-box 等开源及主流客户端；协议资料在参考站中标注支持 Shadowsocks、Trojan 与 V2Ray，实际节点协议请以用户面板下发配置为准。',
       '作为 AirportPro 全站唯一重点推荐品牌，我们仍坚持客观选购纪律：首次入手建议先选月付标准档或体验小包在本地电信/联通/移动宽带与蜂窝网络下观察晚高峰表现，确认契合自身用途后再切换季付、年付或叠加不限时备用包。',
     ],
-    officialUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     ctaEnabled: true,
     urlProtocol: 'HTTPS',
     urlVerificationStatus: 'VERIFIED_USER_INPUT',
@@ -315,7 +320,7 @@ export const BRANDS_PART_1: AirportBrand[] = [
       detailPage: 'VERIFIED',
     },
     provenance: [
-      { field: 'officialUrl', value: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9', source: '用户本轮指定入口', source_url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9', source_type: 'user_confirmed', verified_at: '2026-12-11', verification_status: 'VERIFIED' },
+      { field: 'officialUrl', value: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9 | https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9 | https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9', source: '用户本轮指定 3 条随机分流入口', source_url: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9', source_type: 'user_confirmed', verified_at: '2026-12-23', verification_status: 'VERIFIED' },
       { field: 'monthly_standard', value: '¥22/月 120GB', source: '02_机场品牌档案_V3.0 + 双参考站一致', source_url: 'https://jichangssr.vip/plans/', source_type: 'user_confirmed', verified_at: '2026-12-11', verification_status: 'VERIFIED' },
       { field: 'annual_limited', value: '¥98/年 vs ¥89/年', source: '02_机场品牌档案_V3.0 vs fanqiangjichang.cc', source_url: 'https://fanqiangjichang.cc/plans/', source_type: 'reference_site', verified_at: '2026-12-11', verification_status: 'CONFLICT' },
       { field: 'onetime_pack', value: '¥100/100GB vs ¥168/200GB', source: '02_机场品牌档案_V3.0 vs fanqiangjichang.cc', source_url: 'https://fanqiangjichang.cc/plans/', source_type: 'reference_site', verified_at: '2026-12-11', verification_status: 'CONFLICT' },

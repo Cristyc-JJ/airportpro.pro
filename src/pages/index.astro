@@ -181,7 +181,13 @@ const jsonLd = [
           </div>
 
           <div class="fm-cta">
-            <a href={PRIMARY_BRAND.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a
+              href={PRIMARY_BRAND.officialUrl}
+              data-random-urls={PRIMARY_BRAND.officialUrls?.length ? JSON.stringify(PRIMARY_BRAND.officialUrls) : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
               前往边缘节点官方注册 ↗
             </a>
             <a href={`/brands/${PRIMARY_BRAND.id}/`} class="btn btn-navy">查看完整深度档案</a>

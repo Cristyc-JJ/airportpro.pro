@@ -68,6 +68,7 @@ export interface AirportBrand {
   summary: string;
   detailedIntro: string[]; // Independent multi-paragraph narrative
   officialUrl: string;
+  officialUrls?: string[];
   candidateUrlNote?: string;
   ctaEnabled: boolean;
   urlProtocol: 'HTTPS' | 'HTTP';

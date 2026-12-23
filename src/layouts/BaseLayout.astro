@@ -78,5 +78,36 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
     <Footer />
     <MascotBot />
+    <script is:inline>
+      (() => {
+        const pick = (el) => {
+          const raw = el.getAttribute('data-random-urls');
+          if (!raw) return;
+          try {
+            const urls = JSON.parse(raw);
+            if (Array.isArray(urls) && urls.length > 0) {
+              el.setAttribute('href', urls[Math.floor(Math.random() * urls.length)]);
+            }
+          } catch {}
+        };
+        document.querySelectorAll('a[data-random-urls]').forEach(pick);
+        document.addEventListener(
+          'click',
+          (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[data-random-urls]') : null;
+            if (a) pick(a);
+          },
+          true
+        );
+        document.addEventListener(
+          'auxclick',
+          (e) => {
+            const a = e.target && e.target.closest ? e.target.closest('a[data-random-urls]') : null;
+            if (a) pick(a);
+          },
+          true
+        );
+      })();
+    </script>
   </body>
 </html>

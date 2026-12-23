@@ -73,7 +73,13 @@ const jsonLd = [
 
         <div class="bd-hero-actions">
           {brand.ctaEnabled ? (
-            <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a
+              href={brand.officialUrl}
+              data-random-urls={brand.officialUrls?.length ? JSON.stringify(brand.officialUrls) : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
               前往官方注册入口 ↗
             </a>
           ) : (
@@ -279,7 +285,13 @@ const jsonLd = [
             )}
           </p>
           {brand.ctaEnabled ? (
-            <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a
+              href={brand.officialUrl}
+              data-random-urls={brand.officialUrls?.length ? JSON.stringify(brand.officialUrls) : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
               前往 {brand.name} 官方注册页 ↗
             </a>
           ) : (

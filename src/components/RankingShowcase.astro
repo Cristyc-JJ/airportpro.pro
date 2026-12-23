@@ -67,7 +67,13 @@ const { brands } = Astro.props;
           <div class="rs-actions">
             <a href={`/brands/${b.id}/`} class="btn btn-navy btn-sm">查看档案</a>
             {b.ctaEnabled ? (
-              <a href={b.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <a
+                href={b.officialUrl}
+                data-random-urls={b.officialUrls?.length ? JSON.stringify(b.officialUrls) : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
                 官方入口 ↗
               </a>
             ) : (
